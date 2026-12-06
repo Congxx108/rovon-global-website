@@ -4,21 +4,19 @@
 
 ---
 
-## 1. Current Project Status (Ready for Preview or Deploy)
+## 1. Current Project Status (Deployed to Production)
 
 - **Workspace Path**: `D:\文档\ROVON 独立站项目`
-- **Git Branch**: Currently on `main` (**all v11 editorial + motion redesign changes are in the working tree — NOT yet committed or pushed to GitHub/Vercel**).
+- **Git Branch**: `main` — synced and pushed to `origin/main` (v11 editorial + motion release live on Vercel → `https://rovonglobal.com`).
 - **Legacy Backup**: Pre-redesign v1 codebase is safely preserved in local branch `backup/legacy-v1` (commit `c8016c6`).
-- **Remote / Hosting**: `origin` → `https://github.com/Congxx108/rovon-global-website.git` (auto-deploys to Vercel → `https://rovonglobal.com` once `main` is pushed).
+- **Remote / Hosting**: `origin` → `https://github.com/Congxx108/rovon-global-website.git` (auto-deploys to Vercel on push to `main`).
+- **Meta Domain Verification (NEVER Remove)**: `src/app/layout.tsx` preserves `metadata.verification.other["facebook-domain-verification"] = "vs3yc7725w4m16e0todawa7sm3zm98"` merged from remote `origin/main`.
 - **Latest Verified State (v11)**:
-  - `npm.cmd run build`: **Pass** (all 6 routes prerendered cleanly as static HTML).
+  - `npm.cmd run build`: **Pass** (all 11 static pages/routes prerendered cleanly).
   - `npm.cmd run typecheck` (`tsc --noEmit`): **0 errors**.
   - `npm.cmd run lint` (`eslint .`): **0 warnings / 0 errors**.
-  - Taste Skill `copy-lint.mjs` across all 6 built routes: **`0 FAIL`**.
-  - Seamless fixed header (`SiteHeader`) transparently merges into Hero/page banners at top (`scrollY <= 24px`) and smoothly transitions to deep matte obsidian (`bg-obsidian/95 backdrop-blur-md`) on scroll.
-  - Hero Banner Layout A (bottom-split: left strictly 2-line H1 `Direct Bag Factory / in Baigou, China`, right lead + 1 solid CTA + 1 arrow link, clean 4-column proof rail with zero duplicate social strip).
-  - Mechanical slot-reel `OdometerNumber` (3-tick roll) reserved strictly for focal highlight figures (`100 pcs` MOQ on Hero, `~5,000` daily dispatch on Factory Wall, `6,000 m²` & `~5,000` on `/factory`).
-  - 4-tier typographic emphasis (`L1` Serif+Champagne / `L2` elevated white takeaways & inline highlights / `L3` muted body / `L4` mono meta) with upright-only `Instrument Serif`.
+  - Taste Skill `copy-lint.mjs` across all 6 built routes (`/`, `/collection`, `/factory`, `/cason`, `/oem`, `/contact`): **`0 FAIL, 0 WARN`**.
+  - Legacy cleanup: Zero residue of `VANTO KARO`, `No. 378`, `150+`, `5,000 m²`, AI-generated images, or old root audit folders.
 
 ---
 
@@ -30,7 +28,7 @@
    - **WhatsApp**: `+86 153 0260 5504` (primary B2B conversion channel, pre-filled brief via `WhatsAppQualifier`).
    - **Email**: `cason@rovonglobal.com` (1-click copy + `mailto:`, zero backend forms, no PDF catalog downloads).
    - **Factory Address**: `No. 376, Wuyi East Road, Baigou Town, Gaobeidian City, Hebei, China` (**never** `No. 378`).
-   - **Social Channels**:
+   - **Social Channels (All 4 Active)**:
      - Facebook: `https://www.facebook.com/profile.php?id=61574281337883` (`Cason.ROVON Global Bags`)
      - Instagram: `https://www.instagram.com/cason.bagfactory` (`@cason.bagfactory`)
      - TikTok: `https://www.tiktok.com/@cason.rovonglobal_bags` (`@cason.rovonglobal_bags`)
@@ -47,43 +45,53 @@
    - **MOQ**: `100 pcs` (single style or mixed stock).
    - **Pricing**: **NO public prices or price ranges anywhere** — always quoted per order via WhatsApp.
    - **Women's bags**: Do not feature as a main category; mentioned only once discreetly inside `/oem` FAQ (`src/content/en.ts`).
-5. **Language / i18n**: English-first, structured in `src/content/en.ts` so future `ES`, `AR` (RTL-safe `start`/`end` Tailwind logical utilities + `<bdi>` on phone numbers already applied), and `RU` can be added cleanly.
+5. **Language / i18n**: English-first, structured in `src/content/en.ts` so future additional languages (`ES`, `AR` with RTL-safe `start`/`end` logical utilities + `<bdi>` on phone numbers already applied, `RU`, etc.) can be added cleanly once provided by Cason.
 
 ---
 
-## 3. Approved Design System & Aesthetic Mandate
+## 3. Approved Design System & Aesthetic Mandate (v11)
 
-Cason's core aesthetic mandate: **「简洁、克制、灵动、高级 · 突出主体，主次分明 · 浑然一体」**
+Cason's core aesthetic mandate: **「简洁、克制、灵动、高级 · 突出主体，主次分明 · 浑然一体 · 兼顾易读性」**
 
 ### Palette (Locked — Do NOT Shift to Warm Brown/Taupe!)
 - **Primary Dark Canvas (Matte Obsidian)**: `#0B0D10` (`bg-obsidian`, `bg-obsidian-matte`)
-- **Elevated Dark Surface**: `#12151B` (`bg-obsidian-surface`), `#181C24` (`bg-obsidian-elevated`)
+- **Elevated Dark Surface**: `#12151B` (`bg-obsidian-surface`), `#191E27` (`bg-obsidian-elevated`)
 - **Product Gallery Light Ground (Warm Architectural Stone)**: `#F4F2ED` (`bg-stone-gallery`), plinth `#EAE6DE` (`bg-stone-plinth`)
-- **Brand Accent (Champagne Gold)**: `#E8D6B0` (`text-champagne`, `bg-champagne`), hover `#F2E5C9` (`champagne-hover`)
-- **Ink Tokens**: `#F5F7FA` (`ink-light`), `#A9B1BC` (`ink-secondary`), `#7A828E` (`ink-meta`) on dark; `#111317` (`ink-dark`), `#52555B` (`ink-muted`), `#6E6A63` (`ink-inactive`, ≥4.8:1 contrast on `#F4F2ED`) on light stone.
+- **Brand Accent (Champagne Gold)**: `#E8D6B0` (`text-champagne`, `bg-champagne`), hover `#F2E5C9` (`champagne-hover`), muted metallic `#B9A682` (`champagne-dim`)
+- **Ink Tokens**: `#F5F7FA` (`ink-light`), `#A7B0BC` (`ink-secondary`), `#7A8391` (`ink-meta`) on dark; `#0B0D10` (`ink-dark`), `#525A66` (`ink-muted`), `#666B73` (`ink-inactive`, ≥4.8:1 contrast on `#F4F2ED`) on light stone.
 
-### Typography, Geometry & Visual Discipline
+### Typography, Hierarchy & Visual Discipline
 - **Font Trio (`next/font/google` in `src/app/layout.tsx`)**:
-  - **Display Serif**: `Instrument Serif` (weight `400` **upright normal only** — italic cursive explicitly rejected for B2B legibility) for H1, H2, editorial index titles, and metric numerals; use champagne `#E8D6B0` color contrast instead of italics.
-  - **Body & UI Sans**: `Archivo` (weights `400 / 500 / 600`) — crisp industrial readability. Never switch back to `Inter`.
-  - **Technical Mono**: `IBM Plex Mono` (weights `400 / 500`) for SKU codes (`RV-TR-01`), dimensions, and coordinate labels.
-- **Sharp Architectural Geometry**: Strictly `0px` corners across buttons, images, and panels (no `rounded-2xl` SaaS boxes, no floating pill badges over photos).
-- **Editorial Photography & Cutout Blending (v8 Standard)**:
-  - Dark-ground documentary photos use `.factory-grade` (`brightness(0.9) contrast(1.06) saturate(0.74)`) + subtle edge vignette to integrate bright workshop ceilings and high-saturation racks seamlessly into `#0B0D10`.
-  - Homepage Factory Wall displays 3 strictly distinct photos (`04-qc-craft-detail.jpg`, `02-warehouse-racks.jpg`, `03-material-rolls.jpg`) with zero duplication of Hero or warehouse aisles, plus a single darkroom film-develop transition (`FilmDevelopFrame`).
-  - `/collection` uses `4:5` portrait lookbook cards; pure-white studio JPGs (`RV-BP-02`, `RV-BP-03`) dissolve seamlessly into `#EAE6DE` warm stone plinths via `blendMultiply: true` (`mix-blend-multiply`).
-- **Frameless & Minimal-Divider Layout (v7 Standard)**:
-  - **Header**: Official full-color platform icons (`Facebook #1877F2`, `Instagram` multi-stop gradient, `TikTok #25F4EE/#FE2C55/#FFFFFF`, `WhatsApp #25D366`) float **framelessly** on the solid `#0B0D10` obsidian header (no outer box cage around `FB / IG / TT`). Header `WhatsApp Cason` uses dark obsidian + champagne hairline + green official WhatsApp icon so it does not compete with the solid champagne primary Hero CTA.
-  - **De-lined Sections**: Separate sections and content via **typography contrast, negative space, and surface/backdrop shifts** (Matte Obsidian ↔ Warm Stone `#F4F2ED` ↔ Banner-style 3-panel factory triptych & material-roll atmospheric backdrops) rather than horizontal/vertical divider grids or boxed wireframes.
-- **Single-Accent Discipline**: Solid champagne gold fill (`bg-champagne text-obsidian`) is reserved exclusively for primary conversion CTAs. Active selectors/chips use translucent champagne tint (`border-champagne/80 bg-champagne/15 text-champagne`), and `SupplyModeStage` uses frameless underlined tabs.
-- **No Scroll-Jacking / No Fade-In Slop**: Above-the-fold hero uses clean mount reveal only; lower sections render immediately with sharp micro-interactions (`press-scale`, sibling spotlight dimming, subtle image hover zoom).
+  - **Display Serif**: `Instrument Serif` (weight `400`, **upright normal ONLY** — cursive italic explicitly rejected for B2B legibility) with refined tracking (`-0.008em` / `-0.006em`). Use `#E8D6B0` champagne color contrast instead of italics.
+  - **Body & UI Sans**: `Archivo` (weights `400 / 500 / 600`) — crisp industrial readability. Never switch back to `Inter`, never use chunky `700` bold headings.
+  - **Technical Mono**: `IBM Plex Mono` (weights `400 / 500`) for SKU codes (`RV-TR-01`), dimensions, spec keys, and coordinate/index labels.
+- **4-Tier Visual Emphasis System**:
+  - `L1`: Large upright `Instrument Serif` + `#E8D6B0` champagne focal anchors & focal mechanical odometer figures.
+  - `L2`: Elevated pure-white takeaways (`17–18px` `font-medium` `#F5F7FA` on dark) + inline white highlighting on key commercial facts (`100 pieces`, `never call PU genuine leather`, `China Cargo`, `live video walk-through`).
+  - `L3`: Calm muted body text (`14–15px` `#A7B0BC` / `#525A66`), short scannable sentences.
+  - `L4`: Quiet `13px` `IBM Plex Mono` metadata & structural keys.
+- **Sharp Architectural Geometry**: Strictly `0px` corners across buttons, images, drawers, and panels (no `rounded-2xl` SaaS boxes, no floating pill badges over photos).
+- **Header & Banner Integration (v11 Standard)**:
+  - **Seamless Merged Fixed Header**: `SiteHeader` is `fixed inset-x-0 top-0 z-40`. At `scrollY <= 24px`, it dissolves transparently into the full-bleed Banner with a soft top vignette; on scroll (`> 24px`), it transitions smoothly (`300ms`) into deep matte obsidian (`bg-obsidian/95 backdrop-blur-md`) with a `1.5px` champagne `ScrollProgressBar`.
+  - **Official Full-Color Social Dock**: All 4 official full-color icons (`FB / IG / TT / YT`) float framelessly on the header (no box cage); header `WhatsApp Cason` uses dark obsidian + champagne hairline + official green WhatsApp icon.
+  - **Hero Banner Layout A (Bottom-Split)**: Full `100svh` canvas with upper ~58% open to Cason & the Baigou workshop floor; lower split features a strictly 2-line upright H1 (`Direct Bag Factory` / `in Baigou, China`) on the left and a concise lead + 1 solid champagne CTA + 1 borderless arrow link on the right; bottom 4-column metric bar has no duplicate social strip.
+- **Dark ↔ Stone Transition & Photography Blending**:
+  - Warm Stone `#F4F2ED` galleries on `/` and `/collection` sit inside an **Obsidian Architectural Inset Plinth** (`bg-obsidian-matte px-3 sm:px-5 lg:px-8 py-6 sm:py-8 lg:py-10`) rather than slamming edge-to-edge against `#0B0D10`.
+  - Dark-ground documentary photos use `.factory-grade` (`brightness(0.9) contrast(1.06) saturate(0.74)`) + subtle edge vignette.
+  - Homepage Factory Spread uses 3 strictly distinct photos (`04-qc-craft-detail.jpg`, `02-warehouse-racks.jpg`, `03-material-rolls.jpg`) with asymmetric stepped layout and zero photo duplication.
+  - `/collection` uses `4:5` portrait lookbook cards; pure-white studio JPGs (`RV-BP-02`, `RV-BP-03`) dissolve cleanly into `#EAE6DE` warm stone via `blendMultiply: true` (`mix-blend-multiply`).
+- **Motion Architecture (`src/components/motion-primitives.tsx` + `src/app/template.tsx`)**:
+  - GPU-composited only (`transform / opacity / clip-path / filter`, zero `transition-all`, zero scroll-jacking, zero bounce, full `prefers-reduced-motion` gate).
+  - **Focal Mechanical Odometer (`OdometerNumber`)**: 3-tick watch-style vertical slot reel reserved strictly for focal highlight figures (`100 pcs` MOQ on Hero, `~5,000` daily dispatch on Homepage Factory Wall, `6,000 m²` & `~5,000` on `/factory`). All other metrics stay calm and static.
+  - **Scroll & Interaction Craft**: `ScrollProgressBar`, `ParallaxMediaFrame` (gentle `±12–22px` in-frame photo depth + darkroom film-develop), `MotionReveal` (`rise` / `clip`), `DrawRule` (`1px` left-to-right line draw), true gliding indicator bars on `CollectionLookbook` & `SupplyModeStage`, rotating `+` accordion morphs, `0.96` press scale, and `8px` route enter via `template.tsx`.
 
 ### Rejected Approaches (DO NOT Repeat)
-- ❌ Warm brown-black / carbon palette (`#0E0D0C`, `#161513`, `#141311`, `#F4F1EA`) — explicitly rejected by Cason as muddy compared to crisp `#0B0D10` obsidian.
-- ❌ Solid bright-white active toggle chips on dark backgrounds — rejected.
-- ❌ Monochrome drawn social icons or boxed/bordered social icon dock in the top header — rejected.
-- ❌ Heavy horizontal/vertical divider lines, 4-sided wireframe cages, or boxed `+`/`-` accordion buttons — rejected.
-- ❌ Long text walls, 4-box AI stat strips, `A. B.` fragment headings, em-dash spam, or `<pre>` WhatsApp message dump boxes — rejected.
+- ❌ Warm brown-black / carbon palette (`#0E0D0C`, `#161513`, `#141311`, `#F4F1EA`) — explicitly rejected as muddy compared to crisp `#0B0D10` obsidian.
+- ❌ `Instrument Serif Italic` (slanted/curly serif) — explicitly rejected for harming B2B legibility.
+- ❌ Rapid `0 → 6,000` count-up number animations or animating every number on the page — explicitly rejected as gimmicky; use subtle 3-tick `OdometerNumber` only on focal highlight figures.
+- ❌ Forced `100svh` vertical height on non-hero sections (caused excessive empty black voids on tall monitors) or overly cramped padding — keep balanced `py-20 sm:py-24 lg:py-28`.
+- ❌ Duplicate social icon strip in the Hero bottom right (already in top header).
+- ❌ Solid bright-white active toggle chips on dark backgrounds, monochrome drawn social icons, boxed social docks, heavy wireframe divider grids, long text walls, or `<pre>` WhatsApp dump boxes.
 
 ---
 
@@ -92,34 +100,36 @@ Cason's core aesthetic mandate: **「简洁、克制、灵动、高级 · 突出
 ```text
 src/
 ├── app/
-│   ├── layout.tsx               # Archivo font, global metadata, SiteHeader, SiteFooter, MobileActionBar
-│   ├── globals.css              # Design tokens, grain-overlay, factory-grade, product-ground-shadow, social spotlight CSS
-│   ├── page.tsx                 # 6-band Home: Hero -> Cason Rules -> Stone Lookbook -> Factory Wall -> Supply Modes -> Direct Inquiry
-│   ├── collection/page.tsx      # 14 representative SKUs with category filter + spec modal
-│   ├── factory/page.tsx         # Baigou sewing lines, 6,000 m² warehouse, materials & 4-stage QC
-│   ├── cason/page.tsx           # Personal principal page, 4 rules, live video walk-through CTA
-│   ├── oem/page.tsx             # Ready stock vs OEM, branding methods, buyer FAQ
+│   ├── layout.tsx               # Instrument Serif (upright) + Archivo + IBM Plex Mono, Meta verification, SiteHeader, SiteFooter, MobileActionBar
+│   ├── template.tsx             # 8px GPU route-change entrance animation
+│   ├── globals.css              # Design tokens, editorial photo grading, reveal/swap/drawer/odometer CSS, reduced-motion guard
+│   ├── page.tsx                 # 6-band Home: Merged Hero -> Cason Rules -> Inset Stone Lookbook -> Stepped Factory Spread -> Supply Modes -> Direct Inquiry
+│   ├── collection/page.tsx      # 14 representative SKUs inside Inset Stone Plinth + filter + slide-over spec drawer
+│   ├── factory/page.tsx         # 21:9 cinema cutting floor, focal odometer metrics, 7:5 asymmetric warehouse/materials spread, 4-stage QC strip
+│   ├── cason/page.tsx           # Principal profile, parallax floor portraits, 4 concise commitments
+│   ├── oem/page.tsx             # Ready stock vs OEM, 2x2 custom branding matrix, buyer FAQ
 │   ├── contact/page.tsx         # Direct WhatsApp qualifier + email + Baigou address
 │   ├── not-found.tsx · robots.ts · sitemap.ts
 ├── components/
-│   ├── site-header.tsx          # Solid #0B0D10 sticky header, frameless TopSocialDock, green-icon WhatsApp CTA, mobile drawer
+│   ├── site-header.tsx          # Fixed transparent-to-obsidian fading header, frameless 4-icon TopSocialDock, ScrollProgressBar, green-icon WhatsApp CTA
 │   ├── site-footer.tsx          # Open 4-column frameless SocialMatrixGrid, nav, inline CopyEmailButton
+│   ├── motion-primitives.tsx    # ScrollProgressBar, MotionReveal, DrawRule, OdometerNumber, ParallaxMediaFrame
 │   ├── social-icons.tsx         # Official full-color SVGs (Facebook, Instagram w/ useId(), TikTok, YouTube, WhatsApp) + mono WhatsAppIcon
-│   ├── social-matrix.tsx        # TopSocialDock, HeroSocialRail, SocialMatrixGrid
-│   ├── hero-stage.tsx           # Zero-product real floor Hero, dual-mode photo/video container, seamless gradient bottom proof bar
+│   ├── social-matrix.tsx        # TopSocialDock (FB/IG/TT/YT), HeroSocialRail, SocialMatrixGrid
+│   ├── hero-stage.tsx           # Full 100svh Banner Layout A (bottom-split), dual-mode photo/video, focal 100 pcs odometer
 │   ├── atmospheric-backdrop.tsx # Banner-language 3-panel factory triptych & single material-roll obsidian backdrops
-│   ├── cason-rules-stage.tsx    # Cason workshop photo + minimal frameless 4-rule accordion
-│   ├── collection-lookbook.tsx  # Warm stone #F4F2ED interactive 4-category lookbook with contact shadows
-│   ├── collection-browser.tsx   # /collection filterable catalog + lightbox detail drawer
-│   ├── supply-mode-stage.tsx    # Frameless underlined Ready Stock / OEM switcher + 4-step process track
-│   ├── whatsapp-qualifier.tsx   # Seamless 3-row interactive WhatsApp brief builder + frameless right contact desk
+│   ├── cason-rules-stage.tsx    # Parallax Cason portrait + 01–04 rotating-plus accordion with inline white fact highlights
+│   ├── collection-lookbook.tsx  # Warm stone #F4F2ED lookbook with gliding vertical bar, 4% giant watermark & grounded cutouts
+│   ├── collection-browser.tsx   # /collection 4:5 portrait grid, mix-blend-multiply white-bg dissolution & slide-over spec drawer
+│   ├── supply-mode-stage.tsx    # Gliding champagne underline tab switcher + elevated L2 spec table + staggered 01–04 process track
+│   ├── whatsapp-qualifier.tsx   # Seamless interactive WhatsApp brief builder + live summary line + frameless contact desk
 │   ├── copy-email-button.tsx    # 1-click copy email with animated icon morph
-│   ├── faq-accordion.tsx        # Frameless /oem FAQ accordion
+│   ├── faq-accordion.tsx        # Frameless numbered /oem FAQ accordion with rotating-plus morph
 │   └── mobile-action-bar.tsx    # Fixed mobile bottom WhatsApp + Copy Email bar
-├── content/en.ts                # All English editorial copy (passed Taste Skill copy-lint: 0 FAIL, 0 WARN)
+├── content/en.ts                # All English editorial copy (passed Taste Skill copy-lint: 0 FAIL, 0 WARN across all 6 routes)
 └── data/
-    ├── site.ts                  # Brand constants, WhatsApp URL builders, social channels, nav items
-    ├── catalog.ts               # 4 core categories + 14 curated SKU specs
+    ├── site.ts                  # Brand constants, WhatsApp URL builders, all 4 active social channels, nav items
+    ├── catalog.ts               # 4 core categories + 14 curated SKU specs (with isCutout & blendMultiply flags)
     └── media-manifest.ts        # Central paths for all photos + hero.videoEnabled toggle
 public/media/                    # Real optimized photos + public/media/README.md (1:1 replacement map)
 ```
@@ -129,20 +139,18 @@ public/media/                    # Real optimized photos + public/media/README.m
 ## 5. Windows / Local Engineering Gotchas
 
 1. **Always use `npm.cmd`** in Windows PowerShell 5.1 (`& npm.cmd run build`, `& npm.cmd run typecheck`, `& npm.cmd run lint`, `& npm.cmd run dev`) — `npm.ps1` is blocked by execution policy.
-2. **Benign Next.js SWC Warning**: `next build` logs `@next/swc-win32-x64-msvc` fallback to WASM — this is harmless; build succeeds with exit code `0`.
-3. **Tailwind CSS v3 Opacity Modifiers**: Only multiples of `5` (`0, 5, 10, 15, ... 95, 100`) exist by default in Tailwind v3. Always use multiples of 5 (e.g., `bg-champagne/15`, `border-white/15`) or arbitrary brackets (`border-white/[0.06]`) — never bare `/12`, `/14`, `/96` which silently fail to compile!
-4. **File Encoding**: Always save source files as **UTF-8 without BOM** (avoid Windows PowerShell 5.1 `Set-Content` without explicit UTF-8).
-5. **Visual Verification**: If capturing mobile `390px` screenshots in headless Edge on Windows, use Chrome DevTools Protocol (`Emulation.setDeviceMetricsOverride`) because OS minimum window width clamps `--window-size=390,844` to ~500px.
+2. **Stop `next dev` before running `next build`**: Running `next build` while `next dev` is alive on Windows can hit `.next` file locks.
+3. **Benign Next.js SWC Warning**: `next build` logs `@next/swc-win32-x64-msvc` fallback to WASM — this is harmless; build succeeds with exit code `0`.
+4. **Tailwind CSS v3 Opacity & Spacing**: Only multiples of `5` (`0, 5, 10, ... 100`) exist by default for opacity modifiers (or use arbitrary brackets `border-white/[0.08]`), and spacing jumps `20` → `24` (no `py-22`).
+5. **File Encoding**: Always save source files as **UTF-8 without BOM**.
+6. **Visual Verification**: If capturing mobile `390px` screenshots in headless Edge on Windows, use Chrome DevTools Protocol (`Emulation.setDeviceMetricsOverride`) because OS minimum window width clamps `--window-size=390,844` to ~500px.
 
 ---
 
-## 6. Pending Next Steps for the Next Session
+## 6. Future Next Steps (When Ready)
 
-1. **User Interactive Preview or Production Deploy**:
-   - **Option A (Local Preview)**: Run `& npm.cmd run dev` so Cason can test hover/click states in his browser at `http://localhost:3000`.
-   - **Option B (Deploy to Production)**: Once Cason approves, commit all staged changes on `main` and `git push origin main` to trigger Vercel deploy to `rovonglobal.com`. (Never commit/push without explicit approval.)
+1. **Future Multi-Language Expansion**:
+   - Duplicate `src/content/en.ts` into additional language packs (`ES`, `AR` RTL, `RU`, etc.) when Cason provides localized copy; RTL-safe logical utilities (`start`/`end`/`ps`/`pe` + `<bdi>` on phone numbers) are already wired.
 2. **Future Media Upgrade (1:1 Drop-In, Zero Code Edits)**:
    - Replace placeholder real photos in `public/media/` following `public/media/README.md`.
    - When a cinema-grade 6–10s silent workshop video (`public/media/hero/hero-loop.mp4`, ≤6MB, 1080p) is ready, set `hero.videoEnabled: true` in `src/data/media-manifest.ts`.
-3. **Optional Post-Launch Additions**:
-   - Add multi-language routing (`ES`, `AR` RTL, `RU`) duplicating `src/content/en.ts`.
