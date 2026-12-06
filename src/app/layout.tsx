@@ -1,46 +1,68 @@
-﻿import type { Metadata } from "next";
-import { AnalyticsScripts } from "@/components/analytics/analytics-scripts";
-import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
-import { SiteMotion } from "@/components/site-motion";
-import { JsonLd } from "@/components/seo/json-ld";
-import { siteConfig } from "@/data/site";
-import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
+import type { Metadata, Viewport } from "next";
+import { Archivo, IBM_Plex_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
+import { siteConfig } from "@/data/site";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
+import { MobileActionBar } from "@/components/mobile-action-bar";
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: ["400"],
+  style: ["normal"],
+  display: "swap",
+  variable: "--font-serif",
+});
+
+const archivo = Archivo({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+  variable: "--font-archivo",
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
+  variable: "--font-mono",
+});
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#0B0D10",
+};
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.url),
+  metadataBase: new URL(siteConfig.siteUrl),
   title: {
-    default: `${siteConfig.brandName} | China Bag Manufacturer & Wholesale Supplier`,
-    template: `%s | ${siteConfig.brandName}`,
+    default: "CASON / ROVON — Direct Bag Factory in Baigou, China",
+    template: "%s | CASON / ROVON",
   },
   description: siteConfig.description,
-  keywords: [
-    "bag manufacturer China",
-    "wholesale bag supplier",
-    "travel bag manufacturer",
-    "men's bag manufacturer",
-    "women backpack supplier",
-    "chest bag manufacturer",
-    "waist bag supplier",
-    "OEM bag manufacturer",
-    "ODM bag supplier",
-    "custom bag manufacturer",
-  ],
   openGraph: {
-    title: `${siteConfig.brandName} | China Bag Manufacturer & Global Wholesale Supplier`,
-    description: siteConfig.description,
-    url: siteConfig.siteUrl,
-    siteName: siteConfig.brandName,
     type: "website",
+    locale: "en_US",
+    url: siteConfig.siteUrl,
+    siteName: "CASON / ROVON",
+    title: "CASON / ROVON — Direct Bag Factory in Baigou, China",
+    description: siteConfig.description,
+    images: [
+      {
+        url: "/media/hero/hero-poster.jpg",
+        width: 1920,
+        height: 1080,
+        alt: "Cason on the ROVON bag manufacturing floor in Baigou, China",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.brandName} | China Bag Manufacturer & Global Wholesale Supplier`,
+    title: "CASON / ROVON — Direct Bag Factory in Baigou, China",
     description: siteConfig.description,
-  },
-  alternates: {
-    canonical: siteConfig.siteUrl,
+    images: ["/media/hero/hero-poster.jpg"],
   },
 };
 
@@ -50,16 +72,28 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body>
-        <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
-        <AnalyticsScripts />
-        <SiteMotion />
+    <html
+      lang="en"
+      dir="ltr"
+      className={`${instrumentSerif.variable} ${archivo.variable} ${ibmPlexMono.variable}`}
+    >
+      <body className="font-sans bg-obsidian text-ink-light selection:bg-champagne/25 selection:text-ink-light">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-50 focus:bg-champagne focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-obsidian"
+        >
+          Skip to main content
+        </a>
+
         <SiteHeader />
-        <main>{children}</main>
+
+        <main id="main-content" className="min-w-0">
+          {children}
+        </main>
+
         <SiteFooter />
+        <MobileActionBar />
       </body>
     </html>
   );
 }
-

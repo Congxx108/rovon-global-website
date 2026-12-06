@@ -1,99 +1,60 @@
 import Link from "next/link";
-import { Reveal } from "@/components/reveal";
-import { SocialLinks } from "@/components/social-links";
-import { WhatsAppCTA } from "@/components/whatsapp-cta";
-import { productCategories, readyStockInfo } from "@/data/products";
-import { contactMessage, siteConfig } from "@/data/site";
+import { siteConfig } from "@/data/site";
+import { CopyEmailButton } from "./copy-email-button";
+import { SocialMatrixGrid } from "./social-matrix";
 
 export function SiteFooter() {
+  const year = new Date().getFullYear();
+
   return (
-    <footer className="border-t border-stonebrand-200 bg-graphite-950 text-white">
-      <div className="container-shell grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_0.8fr_0.8fr_1fr]">
-        <Reveal className="lg:pr-8">
-          <div className="flex items-center gap-3">
-            <span className="flex h-9 w-9 items-center justify-center border border-white text-xs font-black text-white">
-              R
-            </span>
-            <div>
-              <p className="text-sm font-black uppercase tracking-[0.12em]">{siteConfig.brandName}</p>
-            </div>
-          </div>
-          <p className="mt-6 max-w-sm text-sm leading-7 text-graphite-300">
-            Factory-Backed Bag Manufacturer & Flexible Supply Partner from China.
+    <footer className="border-t border-white/[0.06] bg-obsidian text-ink-light pb-24 md:pb-0">
+      <div className="mx-auto w-full max-w-editorial px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-10">
+          <h2 className="font-serif text-[clamp(1.85rem,3vw,2.6rem)] font-normal leading-[1.08] tracking-heading text-balance">
+            Daily workshop channels
+          </h2>
+          <p className="text-[14px] text-ink-secondary">
+            Real sewing floor and warehouse drops posted by Cason.
           </p>
-          <SocialLinks label="Follow ROVON Global" tone="light" className="mt-7" />
-        </Reveal>
+        </div>
 
-        <Reveal delay={80}>
-          <p className="muted-label text-graphite-400">Categories</p>
-          <ul className="mt-5 space-y-3 text-sm text-graphite-300">
-            {productCategories.slice(0, 7).map((category) => (
-              <li key={category.slug}>
-                <Link className="transition hover:text-white" href={`/products/${category.slug}`}>
-                  {category.name}
-                </Link>
-              </li>
-            ))}
-            <li>
-              <Link className="transition hover:text-white" href={`/${readyStockInfo.slug}`}>
-                Flexible Supply
-              </Link>
-            </li>
-          </ul>
-        </Reveal>
+        <SocialMatrixGrid />
 
-        <Reveal delay={160}>
-          <p className="muted-label text-graphite-400">Factory</p>
-          <ul className="mt-5 space-y-3 text-sm text-graphite-300">
-            <li><Link className="transition hover:text-white" href="/manufacturing">Manufacturing</Link></li>
-            <li><Link className="transition hover:text-white" href="/manufacturing/factory-overview">Factory Overview</Link></li>
-            <li><Link className="transition hover:text-white" href="/manufacturing/quality-control">Quality Control</Link></li>
-            <li><Link className="transition hover:text-white" href="/manufacturing/packing-shipping">Packing & Shipping</Link></li>
-            <li><Link className="transition hover:text-white" href="/oem-odm">OEM/ODM Process</Link></li>
-          </ul>
-        </Reveal>
+        <div className="mt-16 pt-10 border-t border-white/[0.06] flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div>
+            <div className="inline-flex items-center gap-2">
+              <span className="text-sm font-semibold tracking-[0.14em] uppercase">CASON</span>
+              <span className="text-champagne-dim" aria-hidden="true">/</span>
+              <span className="text-sm font-normal tracking-[0.18em] uppercase text-ink-secondary">
+                ROVON
+              </span>
+            </div>
+            <p className="mt-2 text-[13px] text-ink-meta">{siteConfig.address}</p>
+          </div>
 
-        <Reveal delay={240}>
-          <p className="muted-label text-graphite-400">Company</p>
-          <ul className="mt-5 space-y-3 text-sm text-graphite-300">
-            <li><Link className="transition hover:text-white" href="/wholesale-solutions">Two Supply Solutions</Link></li>
-            <li><Link className="transition hover:text-white" href="/catalog">Catalog Request</Link></li>
-            <li><Link className="transition hover:text-white" href="/about">About</Link></li>
-            <li><Link className="transition hover:text-white" href="/faq">FAQ</Link></li>
-            <li><Link className="transition hover:text-white" href="/contact">Contact Cason</Link></li>
-          </ul>
-        </Reveal>
-
-        <Reveal delay={320}>
-          <p className="muted-label text-graphite-400">Contact Cason</p>
-          <ul className="mt-5 space-y-3 text-sm leading-6 text-graphite-300">
-            <li>{siteConfig.contactPerson}</li>
-            <li><a className="transition hover:text-white" href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></li>
-            <li>{siteConfig.whatsappDisplay}</li>
-            <li>{siteConfig.address}</li>
-            <li>
-              <a
-                className="inline-flex font-semibold text-white underline decoration-white/25 underline-offset-4 transition hover:decoration-white"
-                href={siteConfig.googleMapsExternalUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+          <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-x-7 gap-y-2 text-[14px]">
+            <Link href="/" className="editorial-link text-ink-secondary hover:text-ink-light transition-colors duration-200">
+              Home
+            </Link>
+            {siteConfig.navItems.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="editorial-link text-ink-secondary hover:text-ink-light transition-colors duration-200"
               >
-                View on Google Maps
-              </a>
-            </li>
-          </ul>
-          <WhatsAppCTA
-            message={contactMessage("I want to contact you from the website footer about catalog, OEM/ODM, ready stock, and bag sourcing support.")}
-            label={`Contact ${siteConfig.contactPerson}`}
-            className="mt-6 w-full border-white bg-white !text-graphite-950 hover:border-white hover:bg-[#eeeeee]"
-            eventName="click_contact_cason"
-            eventParams={{ page_path: "footer" }}
-          />
-        </Reveal>
-      </div>
-      <div className="border-t border-white/10 py-5">
-        <div className="container-shell flex flex-col gap-2 text-xs text-graphite-400 sm:flex-row sm:items-center sm:justify-between">
-          <p>Copyright {new Date().getFullYear()} {siteConfig.brandName}. All rights reserved.</p>
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+
+          <CopyEmailButton variant="inline" />
+        </div>
+
+        <div className="mt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[13px] text-ink-meta">
+          <p>© {year} CASON / ROVON Global.</p>
+          <p>
+            WhatsApp <bdi className="font-mono tabular-nums text-ink-secondary">{siteConfig.whatsappDisplay}</bdi> · Average daily dispatch ~5,000 pcs.
+          </p>
         </div>
       </div>
     </footer>

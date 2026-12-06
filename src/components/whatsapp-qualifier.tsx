@@ -1,0 +1,225 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { buildQuickWhatsAppUrl, buildWhatsAppUrl, siteConfig } from "@/data/site";
+import { CopyEmailButton } from "./copy-email-button";
+import { MotionReveal } from "./motion-primitives";
+import { WhatsAppIcon } from "./social-icons";
+
+const CATEGORY_OPTIONS = [
+  "Travel & Duffel",
+  "Backpacks",
+  "Crossbody",
+  "Chest & Waist",
+  "Mixed Stock",
+] as const;
+
+const MODE_OPTIONS = ["Ready Stock", "OEM / Custom Logo"] as const;
+
+const CARGO_OPTIONS = [
+  { id: "yes", label: "Have China Cargo" },
+  { id: "no", label: "Need shipping advice" },
+] as const;
+
+/**
+ * Single-Accent Atelier Inquiry Desk
+ * - Active selectors use translucent champagne tint (never solid bright white)
+ * - Solid Champagne Gold fill is reserved exclusively for the ONE primary CTA
+ * - Live subtle brief confirmation line animates cleanly on selection change
+ */
+export function WhatsAppQualifier() {
+  const [selectedCategories, setSelectedCategories] = useState<string[]>(["Travel & Duffel"]);
+  const [supplyMode, setSupplyMode] = useState<string>(MODE_OPTIONS[0]);
+  const [country, setCountry] = useState<string>("");
+  const [cargoStatus, setCargoStatus] = useState<string>(CARGO_OPTIONS[0].label);
+  const [changeCount, setChangeCount] = useState<number>(0);
+
+  function toggleCategory(item: string) {
+    setChangeCount((c) => c + 1);
+    setSelectedCategories((prev) => {
+      if (prev.includes(item)) {
+        return prev.length === 1 ? prev : prev.filter((x) => x !== item);
+      }
+      return [...prev, item];
+    });
+  }
+
+  const generatedMessage = useMemo(() => {
+    const dest = country.trim() || "my country";
+    return `Hi Cason, I found ROVON on rovonglobal.com. Looking for ${selectedCategories.join(", ")} (${supplyMode}) shipping to ${dest}. China Cargo status: ${cargoStatus}. Please share current catalog and factory terms.`;
+  }, [selectedCategories, supplyMode, country, cargoStatus]);
+
+  const waHref = buildWhatsAppUrl(generatedMessage);
+
+  return (
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-20 items-start pt-2">
+      {/* Left (8 cols): Clean Spatial Selector + Single Champagne CTA */}
+      <MotionReveal delay={60} className="lg:col-span-8 space-y-8">
+        <div>
+          <span className="block font-mono text-[13px] font-normal text-ink-secondary">
+            Bag categories
+          </span>
+          <div className="mt-3.5 flex flex-wrap gap-2.5">
+            {CATEGORY_OPTIONS.map((item) => {
+              const active = selectedCategories.includes(item);
+              return (
+                <button
+                  key={item}
+                  type="button"
+                  onClick={() => toggleCategory(item)}
+                  aria-pressed={active}
+                  className={`press-scale h-11 border px-4 text-sm transition-colors duration-200 ${
+                    active
+                      ? "border-champagne/80 bg-champagne/15 text-champagne font-medium"
+                      : "border-white/15 bg-obsidian/50 text-ink-light/85 hover:border-white/35 hover:text-ink-light"
+                  }`}
+                >
+                  {item}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+          <div>
+            <span className="block font-mono text-[13px] font-normal text-ink-secondary">
+              Order type
+            </span>
+            <div className="mt-3.5 flex flex-wrap gap-2.5">
+              {MODE_OPTIONS.map((opt) => {
+                const active = supplyMode === opt;
+                return (
+                  <button
+                    key={opt}
+                    type="button"
+                    onClick={() => {
+                      setSupplyMode(opt);
+                      setChangeCount((c) => c + 1);
+                    }}
+                    aria-pressed={active}
+                    className={`press-scale h-11 border px-4 text-sm ${
+                      active
+                        ? "border-champagne/80 bg-champagne/15 text-champagne font-medium"
+                        : "border-white/15 bg-obsidian/50 text-ink-light/85 hover:border-white/35"
+                    }`}
+                  >
+                    {opt}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div>
+            <span className="block font-mono text-[13px] font-normal text-ink-secondary">
+              China Cargo agent
+            </span>
+            <div className="mt-3.5 flex flex-wrap gap-2.5">
+              {CARGO_OPTIONS.map((opt) => {
+                const active = cargoStatus === opt.label;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => {
+                      setCargoStatus(opt.label);
+                      setChangeCount((c) => c + 1);
+                    }}
+                    aria-pressed={active}
+                    className={`press-scale h-11 border px-4 text-sm ${
+                      active
+                        ? "border-champagne/80 bg-champagne/15 text-champagne font-medium"
+                        : "border-white/15 bg-obsidian/50 text-ink-light/85 hover:border-white/35"
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        {/* Destination + THE ONE Champagne Primary CTA */}
+        <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-6 items-end pt-1">
+          <div>
+            <label
+              htmlFor="buyer-country"
+              className="block font-mono text-[13px] font-normal text-ink-secondary"
+            >
+              Destination country (optional)
+            </label>
+            <input
+              id="buyer-country"
+              type="text"
+              value={country}
+              onChange={(e) => setCountry(e.target.value)}
+              placeholder="UAE, Nigeria, Mexico, Kenya…"
+              className="mt-2.5 w-full border-b border-white/25 bg-transparent pb-3 text-base text-ink-light placeholder:text-ink-meta focus:border-champagne focus:outline-none transition-colors duration-200"
+            />
+          </div>
+
+          <a
+            href={waHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="press-scale btn-lift inline-flex h-12 items-center justify-center gap-2.5 bg-champagne px-7 text-sm font-semibold text-obsidian hover:bg-champagne-hover whitespace-nowrap"
+          >
+            <WhatsAppIcon className="h-4 w-4" />
+            <span>Open WhatsApp with Cason</span>
+          </a>
+        </div>
+
+        {/* Quiet live summary ticker confirming selected brief */}
+        <p
+          key={changeCount}
+          className={`font-mono text-[13px] text-ink-meta ${changeCount > 0 ? "animate-swap-text" : ""}`}
+        >
+          Brief ready: <span className="text-ink-secondary">{selectedCategories.join(", ")}</span> ·{" "}
+          <span className="text-champagne-dim">{supplyMode}</span>
+        </p>
+      </MotionReveal>
+
+      {/* Right (4 cols): Frameless Editorial Direct Desk */}
+      <MotionReveal delay={160} className="lg:col-span-4 space-y-8 lg:border-s lg:border-white/[0.08] lg:ps-10">
+        <div>
+          <p className="font-mono text-[13px] font-normal text-ink-meta">WhatsApp direct</p>
+          <p className="mt-2 font-serif text-[1.75rem] font-normal leading-tight text-ink-light tabular-nums">
+            <bdi>{siteConfig.whatsappDisplay}</bdi>
+          </p>
+          <a
+            href={buildQuickWhatsAppUrl("booking a 5-minute live WhatsApp video walk-through of the factory floor")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="editorial-link mt-2.5 text-[13px] font-medium text-champagne"
+          >
+            Book a live workshop video call
+          </a>
+        </div>
+
+        <div>
+          <p className="font-mono text-[13px] font-normal text-ink-meta">Formal email</p>
+          <div className="mt-2.5">
+            <CopyEmailButton variant="inline" />
+          </div>
+        </div>
+
+        <div>
+          <p className="font-mono text-[13px] font-normal text-ink-meta">Baigou factory</p>
+          <p className="mt-2 text-sm leading-[1.6] text-ink-secondary text-pretty">
+            {siteConfig.address}
+          </p>
+          <a
+            href={siteConfig.googleMapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="editorial-link mt-2.5 text-[13px] font-medium text-champagne"
+          >
+            Open in Google Maps
+          </a>
+        </div>
+      </MotionReveal>
+    </div>
+  );
+}
