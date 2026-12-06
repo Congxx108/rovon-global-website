@@ -26,7 +26,7 @@ export default function ContactPage() {
           </p>
         </div>
 
-        <WhatsAppQualifier />
+        <WhatsAppQualifier showMap />
       </div>
     </section>
   );

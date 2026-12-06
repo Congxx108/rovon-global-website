@@ -112,7 +112,8 @@ src/
 │   ├── not-found.tsx · robots.ts · sitemap.ts
 ├── components/
 │   ├── site-header.tsx          # Fixed transparent-to-obsidian fading header, frameless 4-icon TopSocialDock, ScrollProgressBar, green-icon WhatsApp CTA
-│   ├── site-footer.tsx          # Open 4-column frameless SocialMatrixGrid, nav, inline CopyEmailButton
+│   ├── site-footer.tsx          # Open 4-column frameless SocialMatrixGrid, compact BaigouFactoryMap, nav, inline CopyEmailButton
+│   ├── baigou-factory-map.tsx   # Bespoke obsidian-champagne architectural vector map (0ms load, zero iframes, contact + footer variants)
 │   ├── motion-primitives.tsx    # ScrollProgressBar, MotionReveal, DrawRule, OdometerNumber, ParallaxMediaFrame
 │   ├── social-icons.tsx         # Official full-color SVGs (Facebook, Instagram w/ useId(), TikTok, YouTube, WhatsApp) + mono WhatsAppIcon
 │   ├── social-matrix.tsx        # TopSocialDock (FB/IG/TT/YT), HeroSocialRail, SocialMatrixGrid
@@ -122,7 +123,7 @@ src/
 │   ├── collection-lookbook.tsx  # Warm stone #F4F2ED lookbook with gliding vertical bar, 4% giant watermark & grounded cutouts
 │   ├── collection-browser.tsx   # /collection 4:5 portrait grid, mix-blend-multiply white-bg dissolution & slide-over spec drawer
 │   ├── supply-mode-stage.tsx    # Gliding champagne underline tab switcher + elevated L2 spec table + staggered 01–04 process track
-│   ├── whatsapp-qualifier.tsx   # Seamless interactive WhatsApp brief builder + live summary line + frameless contact desk
+│   ├── whatsapp-qualifier.tsx   # Seamless interactive WhatsApp brief builder + live summary line + frameless contact desk (with optional BaigouFactoryMap on /contact)
 │   ├── copy-email-button.tsx    # 1-click copy email with animated icon morph
 │   ├── faq-accordion.tsx        # Frameless numbered /oem FAQ accordion with rotating-plus morph
 │   └── mobile-action-bar.tsx    # Fixed mobile bottom WhatsApp + Copy Email bar

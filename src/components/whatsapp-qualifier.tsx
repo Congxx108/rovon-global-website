@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { buildQuickWhatsAppUrl, buildWhatsAppUrl, siteConfig } from "@/data/site";
+import { BaigouFactoryMap } from "./baigou-factory-map";
 import { CopyEmailButton } from "./copy-email-button";
 import { MotionReveal } from "./motion-primitives";
 import { WhatsAppIcon } from "./social-icons";
@@ -27,7 +28,7 @@ const CARGO_OPTIONS = [
  * - Solid Champagne Gold fill is reserved exclusively for the ONE primary CTA
  * - Live subtle brief confirmation line animates cleanly on selection change
  */
-export function WhatsAppQualifier() {
+export function WhatsAppQualifier({ showMap = false }: { showMap?: boolean }) {
   const [selectedCategories, setSelectedCategories] = useState<string[]>(["Travel & Duffel"]);
   const [supplyMode, setSupplyMode] = useState<string>(MODE_OPTIONS[0]);
   const [country, setCountry] = useState<string>("");
@@ -210,14 +211,18 @@ export function WhatsAppQualifier() {
           <p className="mt-2 text-sm leading-[1.6] text-ink-secondary text-pretty">
             {siteConfig.address}
           </p>
-          <a
-            href={siteConfig.googleMapsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="editorial-link mt-2.5 text-[13px] font-medium text-champagne"
-          >
-            Open in Google Maps
-          </a>
+          {showMap ? (
+            <BaigouFactoryMap variant="contact" className="mt-4" />
+          ) : (
+            <a
+              href={siteConfig.googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="editorial-link mt-2.5 text-[13px] font-medium text-champagne"
+            >
+              Open in Google Maps
+            </a>
+          )}
         </div>
       </MotionReveal>
     </div>
