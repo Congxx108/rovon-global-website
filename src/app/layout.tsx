@@ -64,6 +64,11 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     images: ["/media/hero/hero-poster.jpg"],
   },
+  verification: {
+    other: {
+      "facebook-domain-verification": "vs3yc7725w4m16e0todawa7sm3zm98",
+    },
+  },
 };
 
 export default function RootLayout({
