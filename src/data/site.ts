@@ -62,7 +62,7 @@ export const activeSocialChannels = socialChannels.filter((c) => c.active && c.h
 export const siteConfig = {
   principal: "Cason",
   factoryBrand: "ROVON",
-  brandTitle: "CASON · ROVON",
+  brandTitle: "CASON / ROVON",
   legalName: "ROVON Global",
   siteUrl,
   description:
@@ -81,32 +81,6 @@ export const siteConfig = {
     { label: "Cason", href: "/cason" },
     { label: "OEM / MOQ", href: "/oem" },
     { label: "Contact", href: "/contact" },
-  ],
-  factoryMetrics: [
-    {
-      value: "50",
-      unit: "Lines",
-      label: "In-house Sewing Lines",
-      detail: "Dedicated workshops in Baigou",
-    },
-    {
-      value: "6,000",
-      unit: "m²",
-      label: "Finished Stock Warehouse",
-      detail: "High-bay ready-stock inventory",
-    },
-    {
-      value: "400+",
-      unit: "Staff",
-      label: "Skilled Production Workers",
-      detail: "Cutting, stitching, QC & packing",
-    },
-    {
-      value: "~5,000",
-      unit: "pcs / day*",
-      label: "Average Daily Shipments",
-      detail: "*Actual daily dispatch volume",
-    },
   ],
 };
 

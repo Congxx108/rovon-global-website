@@ -37,13 +37,13 @@ export default function HomePage() {
           <div className="mx-auto w-full max-w-editorial px-5 sm:px-8 lg:px-12">
             <MotionReveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
               <div className="max-w-2xl">
-                <p className="font-mono text-[13px] text-ink-muted">
+                <p className="font-mono text-[0.8125rem] text-ink-muted">
                   Core Collection · MOQ 100 pcs
                 </p>
                 <h2 className="mt-2 font-serif text-[clamp(2.35rem,4.1vw,3.65rem)] font-normal leading-[1.05] tracking-heading text-ink-dark text-balance">
                   {collections.title}
                 </h2>
-                <p className="mt-2.5 text-[15px] sm:text-base leading-[1.6] text-ink-muted text-pretty max-w-[54ch]">
+                <p className="mt-2.5 text-[0.9375rem] sm:text-base leading-[1.6] text-ink-muted text-pretty max-w-[54ch]">
                   {collections.subtitle}
                 </p>
               </div>
@@ -54,8 +54,9 @@ export default function HomePage() {
               >
                 <span>{collections.cta}</span>
                 <ArrowRight
-                  className="h-4 w-4 transition-transform duration-150 ease-ui group-hover:translate-x-[3px]"
-                  strokeWidth={1.6}
+                  className="h-4 w-4 rtl:rotate-180 motion-safe:transition-transform duration-150 ease-ui motion-safe:group-hover:translate-x-[3px] rtl:motion-safe:group-hover:-translate-x-[3px]"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
                 />
               </Link>
             </MotionReveal>
@@ -73,7 +74,7 @@ export default function HomePage() {
               <h2 className="font-serif text-[clamp(2.35rem,4.1vw,3.65rem)] font-normal leading-[1.05] tracking-heading text-ink-light text-balance">
                 {factoryProof.title}
               </h2>
-              <p className="mt-2.5 text-[15px] sm:text-base leading-[1.6] text-ink-secondary text-pretty max-w-[54ch]">
+              <p className="mt-2.5 text-[0.9375rem] sm:text-base leading-[1.6] text-ink-secondary text-pretty max-w-[54ch]">
                 {factoryProof.subtitle}
               </p>
             </div>
@@ -89,12 +90,13 @@ export default function HomePage() {
               </a>
               <Link
                 href="/factory"
-                className="press-scale btn-lift group inline-flex h-11 items-center gap-2 border border-white/20 px-5 text-sm font-medium text-ink-light hover:border-white/45"
+                className="press-scale btn-lift group inline-flex h-11 items-center gap-2 border border-white/35 px-5 text-sm font-medium text-ink-light hover:border-white/60"
               >
                 <span>{factoryProof.cta}</span>
                 <ArrowRight
-                  className="h-4 w-4 transition-transform duration-150 ease-ui group-hover:translate-x-[3px]"
-                  strokeWidth={1.6}
+                  className="h-4 w-4 rtl:rotate-180 motion-safe:transition-transform duration-150 ease-ui motion-safe:group-hover:translate-x-[3px] rtl:motion-safe:group-hover:-translate-x-[3px]"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
                 />
               </Link>
             </div>
@@ -116,24 +118,24 @@ export default function HomePage() {
 
               <div>
                 <DrawRule delay={120} />
-                <div className="grid grid-cols-3 gap-6 pt-5">
-                  <MotionReveal delay={140}>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-5 sm:gap-6 pt-5">
+                  <MotionReveal delay={140} className="min-w-0">
                     <p className="font-serif text-[2rem] sm:text-[2.35rem] font-normal leading-none text-ink-light tabular-nums">
                       50
                     </p>
-                    <p className="mt-1.5 font-mono text-[13px] text-ink-secondary">Sewing lines</p>
+                    <p className="mt-1.5 font-mono text-[0.8125rem] text-ink-secondary">Sewing lines</p>
                   </MotionReveal>
-                  <MotionReveal delay={200}>
+                  <MotionReveal delay={200} className="min-w-0">
                     <p className="font-serif text-[2rem] sm:text-[2.35rem] font-normal leading-none text-ink-light tabular-nums">
                       6,000 m²
                     </p>
-                    <p className="mt-1.5 font-mono text-[13px] text-ink-secondary">High-bay warehouse</p>
+                    <p className="mt-1.5 font-mono text-[0.8125rem] text-ink-secondary">High-bay warehouse</p>
                   </MotionReveal>
-                  <MotionReveal delay={260}>
+                  <MotionReveal delay={260} className="min-w-0 col-span-2 sm:col-span-1">
                     <p className="font-serif text-[2rem] sm:text-[2.35rem] font-normal leading-none text-champagne">
                       <OdometerNumber value="~5,000" />
                     </p>
-                    <p className="mt-1.5 font-mono text-[13px] text-champagne-dim">Avg. daily dispatch</p>
+                    <p className="mt-1.5 font-mono text-[0.8125rem] text-champagne-dim">Avg. daily shipments</p>
                   </MotionReveal>
                 </div>
               </div>
@@ -187,7 +189,7 @@ export default function HomePage() {
             <h2 className="font-serif text-[clamp(2.35rem,4.1vw,3.65rem)] font-normal leading-[1.05] tracking-heading text-ink-light text-balance">
               {conversion.title}
             </h2>
-            <p className="mt-2.5 text-[15px] sm:text-base leading-[1.6] text-ink-secondary text-pretty">
+            <p className="mt-2.5 text-[0.9375rem] sm:text-base leading-[1.6] text-ink-secondary text-pretty">
               {conversion.subtitle}
             </p>
           </MotionReveal>

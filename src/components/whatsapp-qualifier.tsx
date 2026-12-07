@@ -12,10 +12,10 @@ const CATEGORY_OPTIONS = [
   "Backpacks",
   "Crossbody",
   "Chest & Waist",
-  "Mixed Stock",
+  "Mixed stock",
 ] as const;
 
-const MODE_OPTIONS = ["Ready Stock", "OEM / Custom Logo"] as const;
+const MODE_OPTIONS = ["Ready stock", "OEM / custom logo"] as const;
 
 const CARGO_OPTIONS = [
   { id: "yes", label: "Have China Cargo" },
@@ -26,17 +26,17 @@ const CARGO_OPTIONS = [
  * Single-Accent Atelier Inquiry Desk
  * - Active selectors use translucent champagne tint (never solid bright white)
  * - Solid Champagne Gold fill is reserved exclusively for the ONE primary CTA
- * - Live subtle brief confirmation line animates cleanly on selection change
+ * - Persistent polite live region announces brief updates for assistive tech
  */
 export function WhatsAppQualifier({ showMap = false }: { showMap?: boolean }) {
   const [selectedCategories, setSelectedCategories] = useState<string[]>(["Travel & Duffel"]);
   const [supplyMode, setSupplyMode] = useState<string>(MODE_OPTIONS[0]);
   const [country, setCountry] = useState<string>("");
   const [cargoStatus, setCargoStatus] = useState<string>(CARGO_OPTIONS[0].label);
-  const [changeCount, setChangeCount] = useState<number>(0);
+  const [hasInteracted, setHasInteracted] = useState(false);
 
   function toggleCategory(item: string) {
-    setChangeCount((c) => c + 1);
+    setHasInteracted(true);
     setSelectedCategories((prev) => {
       if (prev.includes(item)) {
         return prev.length === 1 ? prev : prev.filter((x) => x !== item);
@@ -57,10 +57,17 @@ export function WhatsAppQualifier({ showMap = false }: { showMap?: boolean }) {
       {/* Left (8 cols): Clean Spatial Selector + Single Champagne CTA */}
       <MotionReveal delay={60} className="lg:col-span-8 space-y-8">
         <div>
-          <span className="block font-mono text-[13px] font-normal text-ink-secondary">
+          <span
+            id="wq-categories-label"
+            className="block font-mono text-[0.8125rem] font-normal text-ink-secondary"
+          >
             Bag categories
           </span>
-          <div className="mt-3.5 flex flex-wrap gap-2.5">
+          <div
+            role="group"
+            aria-labelledby="wq-categories-label"
+            className="mt-3.5 flex flex-wrap gap-2.5"
+          >
             {CATEGORY_OPTIONS.map((item) => {
               const active = selectedCategories.includes(item);
               return (
@@ -72,7 +79,7 @@ export function WhatsAppQualifier({ showMap = false }: { showMap?: boolean }) {
                   className={`press-scale h-11 border px-4 text-sm transition-colors duration-200 ${
                     active
                       ? "border-champagne/80 bg-champagne/15 text-champagne font-medium"
-                      : "border-white/15 bg-obsidian/50 text-ink-light/85 hover:border-white/35 hover:text-ink-light"
+                      : "border-white/35 bg-obsidian/50 text-ink-light/85 hover:border-white/60 hover:text-ink-light"
                   }`}
                 >
                   {item}
@@ -84,10 +91,17 @@ export function WhatsAppQualifier({ showMap = false }: { showMap?: boolean }) {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
           <div>
-            <span className="block font-mono text-[13px] font-normal text-ink-secondary">
+            <span
+              id="wq-mode-label"
+              className="block font-mono text-[0.8125rem] font-normal text-ink-secondary"
+            >
               Order type
             </span>
-            <div className="mt-3.5 flex flex-wrap gap-2.5">
+            <div
+              role="group"
+              aria-labelledby="wq-mode-label"
+              className="mt-3.5 flex flex-wrap gap-2.5"
+            >
               {MODE_OPTIONS.map((opt) => {
                 const active = supplyMode === opt;
                 return (
@@ -96,13 +110,13 @@ export function WhatsAppQualifier({ showMap = false }: { showMap?: boolean }) {
                     type="button"
                     onClick={() => {
                       setSupplyMode(opt);
-                      setChangeCount((c) => c + 1);
+                      setHasInteracted(true);
                     }}
                     aria-pressed={active}
-                    className={`press-scale h-11 border px-4 text-sm ${
+                    className={`press-scale h-11 border px-4 text-sm transition-colors duration-200 ${
                       active
                         ? "border-champagne/80 bg-champagne/15 text-champagne font-medium"
-                        : "border-white/15 bg-obsidian/50 text-ink-light/85 hover:border-white/35"
+                        : "border-white/35 bg-obsidian/50 text-ink-light/85 hover:border-white/60 hover:text-ink-light"
                     }`}
                   >
                     {opt}
@@ -113,10 +127,17 @@ export function WhatsAppQualifier({ showMap = false }: { showMap?: boolean }) {
           </div>
 
           <div>
-            <span className="block font-mono text-[13px] font-normal text-ink-secondary">
+            <span
+              id="wq-cargo-label"
+              className="block font-mono text-[0.8125rem] font-normal text-ink-secondary"
+            >
               China Cargo agent
             </span>
-            <div className="mt-3.5 flex flex-wrap gap-2.5">
+            <div
+              role="group"
+              aria-labelledby="wq-cargo-label"
+              className="mt-3.5 flex flex-wrap gap-2.5"
+            >
               {CARGO_OPTIONS.map((opt) => {
                 const active = cargoStatus === opt.label;
                 return (
@@ -125,13 +146,13 @@ export function WhatsAppQualifier({ showMap = false }: { showMap?: boolean }) {
                     type="button"
                     onClick={() => {
                       setCargoStatus(opt.label);
-                      setChangeCount((c) => c + 1);
+                      setHasInteracted(true);
                     }}
                     aria-pressed={active}
-                    className={`press-scale h-11 border px-4 text-sm ${
+                    className={`press-scale h-11 border px-4 text-sm transition-colors duration-200 ${
                       active
                         ? "border-champagne/80 bg-champagne/15 text-champagne font-medium"
-                        : "border-white/15 bg-obsidian/50 text-ink-light/85 hover:border-white/35"
+                        : "border-white/35 bg-obsidian/50 text-ink-light/85 hover:border-white/60 hover:text-ink-light"
                     }`}
                   >
                     {opt.label}
@@ -143,21 +164,23 @@ export function WhatsAppQualifier({ showMap = false }: { showMap?: boolean }) {
         </div>
 
         {/* Destination + THE ONE Champagne Primary CTA */}
-        <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-6 items-end pt-1">
+        <div className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto] gap-6 items-end pt-1">
           <div>
             <label
               htmlFor="buyer-country"
-              className="block font-mono text-[13px] font-normal text-ink-secondary"
+              className="block font-mono text-[0.8125rem] font-normal text-ink-secondary"
             >
               Destination country (optional)
             </label>
             <input
               id="buyer-country"
+              name="country"
               type="text"
+              autoComplete="country-name"
               value={country}
               onChange={(e) => setCountry(e.target.value)}
               placeholder="UAE, Nigeria, Mexico, Kenya…"
-              className="mt-2.5 w-full border-b border-white/25 bg-transparent pb-3 text-base text-ink-light placeholder:text-ink-meta focus:border-champagne focus:outline-none transition-colors duration-200"
+              className="mt-2.5 w-full border-b border-white/40 bg-transparent pb-3 text-base text-ink-light placeholder:text-ink-meta focus:border-champagne transition-colors duration-200"
             />
           </div>
 
@@ -172,20 +195,22 @@ export function WhatsAppQualifier({ showMap = false }: { showMap?: boolean }) {
           </a>
         </div>
 
-        {/* Quiet live summary ticker confirming selected brief */}
-        <p
-          key={changeCount}
-          className={`font-mono text-[13px] text-ink-meta ${changeCount > 0 ? "animate-swap-text" : ""}`}
-        >
+        {/* Stable summary ticker + polite live region for assistive tech */}
+        <p className="font-mono text-[0.8125rem] text-ink-meta">
           Brief ready: <span className="text-ink-secondary">{selectedCategories.join(", ")}</span> ·{" "}
           <span className="text-champagne-dim">{supplyMode}</span>
         </p>
+        <span role="status" className="sr-only">
+          {hasInteracted
+            ? `WhatsApp brief updated: ${selectedCategories.join(", ")}, ${supplyMode}, ${cargoStatus}.`
+            : ""}
+        </span>
       </MotionReveal>
 
       {/* Right (4 cols): Frameless Editorial Direct Desk */}
       <MotionReveal delay={160} className="lg:col-span-4 space-y-8 lg:border-s lg:border-white/[0.08] lg:ps-10">
         <div>
-          <p className="font-mono text-[13px] font-normal text-ink-meta">WhatsApp direct</p>
+          <p className="font-mono text-[0.8125rem] font-normal text-ink-meta">WhatsApp direct</p>
           <p className="mt-2 font-serif text-[1.75rem] font-normal leading-tight text-ink-light tabular-nums">
             <bdi>{siteConfig.whatsappDisplay}</bdi>
           </p>
@@ -193,21 +218,21 @@ export function WhatsAppQualifier({ showMap = false }: { showMap?: boolean }) {
             href={buildQuickWhatsAppUrl("booking a 5-minute live WhatsApp video walk-through of the factory floor")}
             target="_blank"
             rel="noopener noreferrer"
-            className="editorial-link mt-2.5 text-[13px] font-medium text-champagne"
+            className="editorial-link mt-2.5 text-[0.8125rem] font-medium text-champagne"
           >
-            Book a live workshop video call
+            Book live video tour
           </a>
         </div>
 
         <div>
-          <p className="font-mono text-[13px] font-normal text-ink-meta">Formal email</p>
+          <p className="font-mono text-[0.8125rem] font-normal text-ink-meta">Formal email</p>
           <div className="mt-2.5">
             <CopyEmailButton variant="inline" />
           </div>
         </div>
 
         <div>
-          <p className="font-mono text-[13px] font-normal text-ink-meta">Baigou factory</p>
+          <p className="font-mono text-[0.8125rem] font-normal text-ink-meta">Baigou factory</p>
           <p className="mt-2 text-sm leading-[1.6] text-ink-secondary text-pretty">
             {siteConfig.address}
           </p>
@@ -218,7 +243,7 @@ export function WhatsAppQualifier({ showMap = false }: { showMap?: boolean }) {
               href={siteConfig.googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="editorial-link mt-2.5 text-[13px] font-medium text-champagne"
+              className="editorial-link mt-2.5 text-[0.8125rem] font-medium text-champagne"
             >
               Open in Google Maps
             </a>

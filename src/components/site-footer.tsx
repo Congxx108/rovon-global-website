@@ -14,7 +14,7 @@ export function SiteFooter() {
           <h2 className="font-serif text-[clamp(1.85rem,3vw,2.6rem)] font-normal leading-[1.08] tracking-heading text-balance">
             Daily workshop channels
           </h2>
-          <p className="text-[14px] text-ink-secondary">
+          <p className="text-sm text-ink-secondary">
             Real sewing floor and warehouse drops posted by Cason.
           </p>
         </div>
@@ -33,14 +33,14 @@ export function SiteFooter() {
                   ROVON
                 </span>
               </div>
-              <p className="mt-2 max-w-[34ch] text-[13px] leading-[1.55] text-ink-meta text-pretty">
+              <p className="mt-2 max-w-[34ch] text-[0.8125rem] leading-[1.55] text-ink-meta text-pretty">
                 {siteConfig.address}
               </p>
             </div>
           </div>
 
           <div className="flex flex-col sm:flex-row sm:items-center lg:flex-col lg:items-end gap-4">
-            <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[14px]">
+            <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
               <Link href="/" className="editorial-link text-ink-secondary hover:text-ink-light transition-colors duration-200">
                 Home
               </Link>
@@ -59,10 +59,10 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[13px] text-ink-meta">
+        <div className="mt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[0.8125rem] text-ink-meta">
           <p>© {year} CASON / ROVON Global.</p>
           <p>
-            WhatsApp <bdi className="font-mono tabular-nums text-ink-secondary">{siteConfig.whatsappDisplay}</bdi> · Average daily dispatch ~5,000 pcs.
+            WhatsApp <bdi className="font-mono tabular-nums text-ink-secondary">{siteConfig.whatsappDisplay}</bdi> · Avg. daily shipments ~5,000 pcs.
           </p>
         </div>
       </div>

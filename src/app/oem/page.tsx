@@ -47,13 +47,13 @@ export default function OemPage() {
         <div className="mx-auto w-full max-w-editorial px-5 sm:px-8 lg:px-12">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-2xl">
-              <p className="font-mono text-[13px] text-champagne-dim">
+              <p className="font-mono text-[0.8125rem] text-champagne-dim">
                 MOQ 100 pcs · Ready stock &amp; Custom OEM
               </p>
               <h1 className="mt-3 font-serif text-[clamp(2.75rem,5.2vw,4.65rem)] font-normal leading-[1.03] tracking-display text-ink-light text-balance">
                 Wholesale MOQ 100 <span className="text-champagne">and custom OEM</span>
               </h1>
-              <p className="mt-4 text-[16px] sm:text-[18px] leading-[1.6] text-ink-secondary text-pretty max-w-[48ch]">
+              <p className="mt-4 text-base sm:text-lg leading-[1.6] text-ink-secondary text-pretty max-w-[48ch]">
                 Pull <span className="font-medium text-ink-light">mixed ready stock from our 6,000 m² warehouse</span> or run your private-label logo across 50 sewing lines.
               </p>
             </div>

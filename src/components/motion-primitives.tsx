@@ -45,7 +45,7 @@ export function ScrollProgressBar({ visible = true }: { visible?: boolean }) {
     >
       <div
         ref={barRef}
-        className="h-full w-full origin-left bg-gradient-to-r from-champagne-dim via-champagne to-champagne-hover"
+        className="h-full w-full origin-left rtl:origin-right bg-gradient-to-r from-champagne-dim via-champagne to-champagne-hover"
         style={{ transform: "scaleX(0)" }}
       />
     </div>
@@ -182,10 +182,7 @@ export function OdometerNumber({
     };
 
     if (startOnMount) {
-      setPhase("armed");
-      timerA = window.setTimeout(() => {
-        setPhase("settled");
-      }, delay);
+      timerA = window.setTimeout(triggerRoll, delay);
       return () => {
         window.clearTimeout(timerA);
         if (rafId) window.cancelAnimationFrame(rafId);
@@ -230,7 +227,7 @@ export function OdometerNumber({
     <span
       ref={hostRef}
       aria-label={value}
-      className={`inline-flex items-baseline ${className}`}
+      className={`inline-flex items-baseline tabular-nums ${className}`}
     >
       {chars.map((ch, idx) => {
         const isDigit = ch >= "0" && ch <= "9";
@@ -255,7 +252,7 @@ export function OdometerNumber({
             className="inline-block h-[1.08em] overflow-hidden align-bottom leading-[1.08]"
           >
             <span
-              className="block will-change-transform"
+              className="block"
               style={{
                 transform: phase === "armed" ? "translate3d(0, 0%, 0)" : "translate3d(0, -75%, 0)",
                 transition:
@@ -369,8 +366,7 @@ export function ParallaxMediaFrame({
     <div ref={hostRef} className={`group relative overflow-hidden bg-obsidian-surface ${className}`}>
       <div
         ref={layerRef}
-        className="absolute inset-0 will-change-transform"
-        style={{ transform: "translate3d(0, 0, 0) scale(1.07)" }}
+        className="parallax-layer absolute inset-0"
       >
         <Image
           src={src}
@@ -379,7 +375,7 @@ export function ParallaxMediaFrame({
           priority={priority}
           sizes={sizes}
           data-developed={developed ? "true" : "false"}
-          className={`object-cover ${develop ? "film-develop-img" : "factory-grade"} group-hover:scale-[1.025] ${imgClassName}`}
+          className={`object-cover ${develop ? "film-develop-img" : "factory-grade"} motion-safe:group-hover:scale-[1.025] ${imgClassName}`}
         />
       </div>
       <div

@@ -24,7 +24,7 @@ const PRINCIPAL_COMMITMENTS = [
     index: "02",
     label: "Material clarity",
     title: "Every fabric grade locked pre-cut",
-    body: "Matte PU, waterproof coated film, Oxford, and nylon confirmed on your sample — never called genuine leather.",
+    body: "Matte PU, water-repellent coated film, Oxford, and nylon confirmed on your sample — never called genuine leather.",
   },
   {
     index: "03",
@@ -48,13 +48,13 @@ export default function CasonPage() {
         <div className="mx-auto w-full max-w-editorial px-5 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-7">
-              <p className="font-mono text-[13px] text-champagne-dim">
+              <p className="font-mono text-[0.8125rem] text-champagne-dim">
                 Factory Principal · Baigou, China
               </p>
               <h1 className="mt-3 font-serif text-[clamp(2.75rem,5.2vw,4.65rem)] font-normal leading-[1.03] tracking-display text-ink-light text-balance">
                 Cason, principal <span className="text-champagne">on the Baigou floor</span>
               </h1>
-              <p className="mt-5 text-[16px] sm:text-[18px] leading-[1.6] text-ink-secondary text-pretty max-w-[46ch]">
+              <p className="mt-5 text-base sm:text-lg leading-[1.6] text-ink-secondary text-pretty max-w-[46ch]">
                 I run ROVON directly beside our sewing lines. When you message WhatsApp, you talk directly to the person overseeing{" "}
                 <span className="font-medium text-ink-light">fabric buying, stitching QC, and China Cargo handoff</span>.
               </p>
@@ -69,7 +69,7 @@ export default function CasonPage() {
                   <WhatsAppIcon className="h-4 w-4" />
                   <span>WhatsApp Cason</span>
                 </a>
-                <span className="font-mono text-[13px] text-ink-secondary">
+                <span className="font-mono text-[0.8125rem] text-ink-secondary">
                   <bdi className="tabular-nums">{siteConfig.whatsappDisplay}</bdi> · {siteConfig.email}
                 </span>
               </div>
@@ -116,17 +116,17 @@ export default function CasonPage() {
               {PRINCIPAL_COMMITMENTS.map((rule, idx) => (
                 <MotionReveal key={rule.index} delay={idx * 75}>
                   <div className="py-5 sm:py-6 flex items-baseline gap-5">
-                    <span aria-hidden="true" className="font-mono text-[13px] tabular-nums text-champagne-dim shrink-0">
+                    <span aria-hidden="true" className="font-mono text-[0.8125rem] tabular-nums text-champagne-dim shrink-0">
                       {rule.index}
                     </span>
                     <div className="min-w-0">
-                      <span className="text-[13px] font-medium text-ink-meta">
+                      <span className="text-[0.8125rem] font-medium text-ink-meta">
                         {rule.label}
                       </span>
                       <h3 className="mt-1 font-serif text-[1.5rem] sm:text-[1.7rem] font-normal leading-[1.15] text-ink-light">
                         {rule.title}
                       </h3>
-                      <p className="mt-1.5 text-[15px] leading-[1.6] text-ink-secondary text-pretty">
+                      <p className="mt-1.5 text-[0.9375rem] leading-[1.6] text-ink-secondary text-pretty">
                         {rule.body}
                       </p>
                     </div>
@@ -151,16 +151,17 @@ export default function CasonPage() {
               rel="noopener noreferrer"
               className="press-scale btn-lift inline-flex h-12 items-center bg-champagne px-6 text-sm font-semibold text-obsidian hover:bg-champagne-hover"
             >
-              Book video walk-through
+              Book live video tour
             </a>
             <Link
               href="/factory"
-              className="press-scale btn-lift group inline-flex h-12 items-center gap-2 border border-white/20 bg-obsidian/80 px-6 text-sm font-medium text-ink-light hover:border-champagne hover:text-champagne"
+              className="press-scale btn-lift group inline-flex h-12 items-center gap-2 border border-white/35 bg-obsidian/80 px-6 text-sm font-medium text-ink-light hover:border-champagne hover:text-champagne"
             >
               <span>Inspect ROVON factory</span>
               <ArrowRight
-                className="h-4 w-4 transition-transform duration-150 ease-ui group-hover:translate-x-[3px]"
-                strokeWidth={1.6}
+                className="h-4 w-4 rtl:rotate-180 motion-safe:transition-transform duration-150 ease-ui motion-safe:group-hover:translate-x-[3px] rtl:motion-safe:group-hover:-translate-x-[3px]"
+                strokeWidth={1.75}
+                aria-hidden="true"
               />
             </Link>
           </div>

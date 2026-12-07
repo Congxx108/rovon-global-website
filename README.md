@@ -1,4 +1,4 @@
-# CASON · ROVON — Direct China Bag Factory Website
+# CASON / ROVON — Direct China Bag Factory Website
 
 Architectural B2B website for **Cason** and **ROVON Global** (`rovonglobal.com`), rooted in Baigou, Hebei, China.
 

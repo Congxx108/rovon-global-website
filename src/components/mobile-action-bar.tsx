@@ -18,12 +18,14 @@ export function MobileActionBar() {
   }, []);
 
   return (
-    <div
+    <aside
       aria-label="Quick direct contact"
-      className={`fixed inset-x-0 bottom-0 z-30 md:hidden border-t border-white/10 bg-obsidian px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] transition-[transform,opacity] duration-250 ease-precision ${
+      aria-hidden={!visible}
+      inert={!visible}
+      className={`fixed inset-x-0 bottom-0 z-30 md:hidden border-t border-white/10 bg-obsidian px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] transition-opacity motion-safe:transition-[transform,opacity] duration-250 ease-precision ${
         visible
-          ? "translate-y-0 opacity-100 pointer-events-auto"
-          : "translate-y-full opacity-0 pointer-events-none"
+          ? "visible translate-y-0 opacity-100 pointer-events-auto"
+          : "invisible motion-safe:translate-y-full opacity-0 pointer-events-none"
       }`}
     >
       <div className="mx-auto flex max-w-md items-center gap-2">
@@ -38,6 +40,6 @@ export function MobileActionBar() {
         </a>
         <CopyEmailButton variant="compact" />
       </div>
-    </div>
+    </aside>
   );
 }

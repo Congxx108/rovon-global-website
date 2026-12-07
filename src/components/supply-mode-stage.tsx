@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { enContent } from "@/content/en";
 import { buildQuickWhatsAppUrl } from "@/data/site";
 import { DrawRule, MotionReveal } from "./motion-primitives";
@@ -8,8 +8,8 @@ import { WhatsAppIcon } from "./social-icons";
 
 /**
  * Open Architectural Supply Stage over 3-Panel Banner Triptych
- * - True gliding horizontal champagne tab indicator (transform-driven)
- * - Smooth 4px content swap (skipped on first mount)
+ * - Full APG Tabs keyboard navigation (roving tabIndex, arrow keys, Home/End, tabpanel)
+ * - GPU-only gliding horizontal champagne tab indicator (transform translate3d + scaleX, RTL-safe)
  * - Staggered 01–04 editorial workflow rail
  */
 export function SupplyModeStage() {
@@ -18,14 +18,19 @@ export function SupplyModeStage() {
   const [hasSwapped, setHasSwapped] = useState(false);
   const active = supplyModes.paths.find((p) => p.id === activeId) ?? supplyModes.paths[0];
 
+  const listRef = useRef<HTMLDivElement>(null);
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
-  const [bar, setBar] = useState<{ left: number; width: number }>({ left: 0, width: 136 });
+  const [bar, setBar] = useState<{ left: number; scaleX: number }>({ left: 0, scaleX: 0.48 });
 
   useEffect(() => {
     const updateBar = () => {
       const btn = tabRefs.current[active.id];
-      if (!btn) return;
-      setBar({ left: btn.offsetLeft, width: btn.offsetWidth });
+      const list = listRef.current;
+      if (!btn || !list || list.offsetWidth === 0) return;
+      setBar({
+        left: btn.offsetLeft,
+        scaleX: btn.offsetWidth / list.offsetWidth,
+      });
     };
     updateBar();
     window.addEventListener("resize", updateBar, { passive: true });
@@ -39,6 +44,31 @@ export function SupplyModeStage() {
     }
   }
 
+  function handleKeyDown(e: KeyboardEvent<HTMLButtonElement>, idx: number) {
+    const isRtl = typeof document !== "undefined" && document.documentElement.dir === "rtl";
+    const nextKey = isRtl ? "ArrowLeft" : "ArrowRight";
+    const prevKey = isRtl ? "ArrowRight" : "ArrowLeft";
+    const paths = supplyModes.paths;
+
+    let targetIdx = idx;
+    if (e.key === nextKey) {
+      targetIdx = (idx + 1) % paths.length;
+    } else if (e.key === prevKey) {
+      targetIdx = (idx - 1 + paths.length) % paths.length;
+    } else if (e.key === "Home") {
+      targetIdx = 0;
+    } else if (e.key === "End") {
+      targetIdx = paths.length - 1;
+    } else {
+      return;
+    }
+
+    e.preventDefault();
+    const nextPath = paths[targetIdx];
+    selectTab(nextPath.id);
+    tabRefs.current[nextPath.id]?.focus();
+  }
+
   return (
     <div className="space-y-12 sm:space-y-16">
       {/* Header + True Gliding Champagne Tab Switcher */}
@@ -48,23 +78,28 @@ export function SupplyModeStage() {
         </h2>
 
         <div
+          ref={listRef}
           role="tablist"
           aria-label="Supply mode"
           className="relative inline-flex self-start lg:self-end items-center gap-7 sm:gap-9 border-b border-white/10"
         >
-          {supplyModes.paths.map((path) => {
+          {supplyModes.paths.map((path, idx) => {
             const isSelected = path.id === active.id;
             return (
               <button
                 key={path.id}
+                id={`supply-tab-${path.id}`}
                 ref={(el) => {
                   tabRefs.current[path.id] = el;
                 }}
                 type="button"
                 role="tab"
                 aria-selected={isSelected}
+                aria-controls="supply-mode-panel"
+                tabIndex={isSelected ? 0 : -1}
                 onClick={() => selectTab(path.id)}
-                className={`press-scale relative whitespace-nowrap pb-3 text-sm sm:text-[15px] font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-champagne ${
+                onKeyDown={(e) => handleKeyDown(e, idx)}
+                className={`press-scale relative whitespace-nowrap pb-3 text-sm sm:text-[0.9375rem] font-medium transition-colors duration-200 ${
                   isSelected
                     ? "text-champagne"
                     : "text-ink-secondary hover:text-ink-light"
@@ -75,21 +110,23 @@ export function SupplyModeStage() {
             );
           })}
 
-          {/* Gliding Champagne Tab Indicator */}
+          {/* Gliding Champagne Tab Indicator (physical left-0 matches offsetLeft in both LTR & RTL; GPU-only transform) */}
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-0 start-0 h-[2px] bg-champagne transition-[transform,width] duration-300 ease-precision"
+            className="pointer-events-none absolute bottom-0 left-0 h-[2px] w-full origin-left bg-champagne motion-safe:transition-transform duration-300 ease-precision"
             style={{
-              width: `${bar.width}px`,
-              transform: `translate3d(${bar.left}px, 0, 0)`,
+              transform: `translate3d(${bar.left}px, 0, 0) scaleX(${bar.scaleX})`,
             }}
           />
         </div>
       </MotionReveal>
 
-      {/* Seamless Spec Stage with 4px State Swap */}
+      {/* Seamless Spec Stage */}
       <MotionReveal delay={100}>
         <div
+          id="supply-mode-panel"
+          role="tabpanel"
+          aria-labelledby={`supply-tab-${active.id}`}
           key={active.id}
           className={`grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start ${
             hasSwapped ? "animate-swap-text" : ""
@@ -117,10 +154,10 @@ export function SupplyModeStage() {
             {active.specs.map((row) => (
               <div
                 key={row.k}
-                className="grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-1.5 sm:gap-6 py-4 sm:py-5 items-baseline"
+                className="grid grid-cols-1 sm:grid-cols-[160px_minmax(0,1fr)] gap-1.5 sm:gap-6 py-4 sm:py-5 items-baseline"
               >
-                <dt className="font-mono text-[13px] font-normal text-ink-meta">{row.k}</dt>
-                <dd className="text-[17px] sm:text-[18px] font-medium text-ink-light">{row.v}</dd>
+                <dt className="font-mono text-[0.8125rem] font-normal text-ink-meta">{row.k}</dt>
+                <dd className="text-[1.0625rem] sm:text-lg font-medium text-ink-light">{row.v}</dd>
               </div>
             ))}
           </dl>
@@ -136,8 +173,8 @@ export function SupplyModeStage() {
               <span className="font-serif text-[1.85rem] font-normal leading-none text-champagne tabular-nums">
                 {ws.step}
               </span>
-              <p className="mt-3 text-[15px] font-medium text-ink-light">{ws.title}</p>
-              <p className="mt-1 text-[13px] leading-[1.5] text-ink-secondary">{ws.detail}</p>
+              <p className="mt-3 text-[0.9375rem] font-medium text-ink-light">{ws.title}</p>
+              <p className="mt-1 text-[0.8125rem] leading-[1.5] text-ink-secondary">{ws.detail}</p>
             </MotionReveal>
           </li>
         ))}

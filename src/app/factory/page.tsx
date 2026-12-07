@@ -55,7 +55,7 @@ export default function FactoryPage() {
         <div className="mx-auto w-full max-w-editorial px-5 sm:px-8 lg:px-12">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-2xl">
-              <p className="font-mono text-[13px] text-champagne-dim">
+              <p className="font-mono text-[0.8125rem] text-champagne-dim">
                 No. 376, Wuyi East Road · Baigou, Hebei
               </p>
               <h1 className="mt-3 font-serif text-[clamp(2.75rem,5.2vw,4.65rem)] font-normal leading-[1.03] tracking-display text-ink-light text-balance">
@@ -92,16 +92,18 @@ export default function FactoryPage() {
             <DrawRule />
             <dl className="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-6 pt-7">
               {FACTORY_FIGURES.map((item, idx) => (
-                <MotionReveal key={item.label} delay={idx * 70} className="min-w-0">
+                <MotionReveal key={item.label} delay={idx * 70} className="min-w-0 flex flex-col">
+                  <dt className="order-2 mt-2.5 text-[0.9375rem] font-medium text-ink-light">
+                    {item.label}
+                  </dt>
                   <dd
-                    className={`font-serif text-[2.25rem] sm:text-[2.75rem] font-normal leading-none ${
+                    className={`order-1 font-serif text-[2.25rem] sm:text-[2.75rem] font-normal leading-none ${
                       item.focal ? "text-champagne" : "text-ink-light tabular-nums"
                     }`}
                   >
                     {item.focal ? <OdometerNumber value={item.value} /> : item.value}
                   </dd>
-                  <dt className="mt-2.5 text-[15px] font-medium text-ink-light">{item.label}</dt>
-                  <p className="mt-0.5 text-[13px] text-ink-meta">{item.note}</p>
+                  <dd className="order-3 mt-0.5 text-[0.8125rem] text-ink-meta">{item.note}</dd>
                 </MotionReveal>
               ))}
             </dl>
@@ -130,7 +132,7 @@ export default function FactoryPage() {
                 <h2 className="font-serif text-2xl sm:text-[1.85rem] font-normal text-ink-light">
                   6,000 m² finished warehouse
                 </h2>
-                <p className="text-[14px] sm:text-[15px] text-ink-secondary sm:max-w-[38ch]">
+                <p className="text-sm sm:text-[0.9375rem] text-ink-secondary sm:max-w-[38ch]">
                   Pull <span className="font-medium text-ink-light">mixed 100-piece wholesale lots</span> directly without fabric dyeing waits.
                 </p>
               </MotionReveal>
@@ -162,8 +164,8 @@ export default function FactoryPage() {
                 <h2 className="font-serif text-2xl sm:text-[1.85rem] font-normal text-ink-light">
                   In-house materials, stated plainly
                 </h2>
-                <p className="mt-2 text-[14px] sm:text-[15px] leading-[1.6] text-ink-secondary">
-                  Matte PU, waterproof coated fabric, Oxford, and nylon stocked in Baigou.{" "}
+                <p className="mt-2 text-sm sm:text-[0.9375rem] leading-[1.6] text-ink-secondary">
+                  Matte PU, water-repellent coated fabric, Oxford, and nylon stocked in Baigou.{" "}
                   <span className="font-medium text-ink-light">We never call PU genuine leather.</span>
                 </p>
               </MotionReveal>
@@ -199,8 +201,8 @@ export default function FactoryPage() {
                   <span className="font-serif text-[1.85rem] font-normal leading-none tabular-nums text-champagne">
                     {stage.step}
                   </span>
-                  <h3 className="mt-2.5 text-[16px] font-medium text-ink-light">{stage.title}</h3>
-                  <p className="mt-1.5 text-[14px] leading-[1.58] text-ink-secondary text-pretty">
+                  <h3 className="mt-2.5 text-base font-medium text-ink-light">{stage.title}</h3>
+                  <p className="mt-1.5 text-sm leading-[1.58] text-ink-secondary text-pretty">
                     {stage.detail}
                   </p>
                 </MotionReveal>

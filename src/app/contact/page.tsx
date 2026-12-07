@@ -15,7 +15,7 @@ export default function ContactPage() {
       <AtmosphericBackdrop mode="single" imageSrc={mediaManifest.factory.materialRolls} intensity="subtle" />
       <div className="mx-auto w-full max-w-editorial px-5 sm:px-8 lg:px-12">
         <div className="max-w-xl mb-10 sm:mb-12">
-          <p className="font-mono text-[13px] text-champagne-dim">
+          <p className="font-mono text-[0.8125rem] text-champagne-dim">
             Direct WhatsApp &amp; Factory Desk
           </p>
           <h1 className="mt-3 font-serif text-[clamp(2.75rem,5.2vw,4.5rem)] font-normal leading-[1.03] tracking-display text-ink-light text-balance">

@@ -92,7 +92,7 @@ export default function RootLayout({
 
         <SiteHeader />
 
-        <main id="main-content" className="min-w-0">
+        <main id="main-content" tabIndex={-1} className="min-w-0">
           {children}
         </main>
 

@@ -7,15 +7,15 @@
 ## 1. Current Project Status (Deployed to Production)
 
 - **Workspace Path**: `D:\文档\ROVON 独立站项目`
-- **Git Branch**: `main` — synced and pushed to `origin/main` (v11 editorial + motion release live on Vercel → `https://rovonglobal.com`).
+- **Git Branch**: `main` — synced and pushed to `origin/main` (v12 Jakub's Skills accessibility, layout, motion, typography, color & copy audit release live on Vercel → `https://rovonglobal.com`).
 - **Legacy Backup**: Pre-redesign v1 codebase is safely preserved in local branch `backup/legacy-v1` (commit `c8016c6`).
 - **Remote / Hosting**: `origin` → `https://github.com/Congxx108/rovon-global-website.git` (auto-deploys to Vercel on push to `main`).
 - **Meta Domain Verification (NEVER Remove)**: `src/app/layout.tsx` preserves `metadata.verification.other["facebook-domain-verification"] = "vs3yc7725w4m16e0todawa7sm3zm98"` merged from remote `origin/main`.
-- **Latest Verified State (v11)**:
+- **Latest Verified State (v12)**:
   - `npm.cmd run build`: **Pass** (all 11 static pages/routes prerendered cleanly).
   - `npm.cmd run typecheck` (`tsc --noEmit`): **0 errors**.
   - `npm.cmd run lint` (`eslint .`): **0 warnings / 0 errors**.
-  - Taste Skill `copy-lint.mjs` across all 6 built routes (`/`, `/collection`, `/factory`, `/cason`, `/oem`, `/contact`): **`0 FAIL, 0 WARN`**.
+  - **Jakub's Skills Full Audit & Browser QA (`1440×900` + `320×640`)**: Global native `:focus-visible` outlines (forced-colors safe), full `prefers-reduced-motion` gating across transitions & hero video (with Pause/Play control), portal/drawer focus trap + `inert` + focus restoration, APG Tabs keyboard support (`CollectionLookbook` & `SupplyModeStage`), `role="status"` live announcements, WCAG 1.4.11 ≥3:1 control/input borders, `320px` zero-overflow header & catalog reflow, `rem` typography, RTL-safe gliding indicators/drawers/icons, unified `"water-repellent"` commercial terminology, and dead-token/dead-code cleanup.
   - Legacy cleanup: Zero residue of `VANTO KARO`, `No. 378`, `150+`, `5,000 m²`, AI-generated images, or old root audit folders.
 
 ---
@@ -49,7 +49,7 @@
 
 ---
 
-## 3. Approved Design System & Aesthetic Mandate (v11)
+## 3. Approved Design System & Aesthetic Mandate (v12)
 
 Cason's core aesthetic mandate: **「简洁、克制、灵动、高级 · 突出主体，主次分明 · 浑然一体 · 兼顾易读性」**
 
@@ -80,10 +80,11 @@ Cason's core aesthetic mandate: **「简洁、克制、灵动、高级 · 突出
   - Dark-ground documentary photos use `.factory-grade` (`brightness(0.9) contrast(1.06) saturate(0.74)`) + subtle edge vignette.
   - Homepage Factory Spread uses 3 strictly distinct photos (`04-qc-craft-detail.jpg`, `02-warehouse-racks.jpg`, `03-material-rolls.jpg`) with asymmetric stepped layout and zero photo duplication.
   - `/collection` uses `4:5` portrait lookbook cards; pure-white studio JPGs (`RV-BP-02`, `RV-BP-03`) dissolve cleanly into `#EAE6DE` warm stone via `blendMultiply: true` (`mix-blend-multiply`).
-- **Motion Architecture (`src/components/motion-primitives.tsx` + `src/app/template.tsx`)**:
-  - GPU-composited only (`transform / opacity / clip-path / filter`, zero `transition-all`, zero scroll-jacking, zero bounce, full `prefers-reduced-motion` gate).
-  - **Focal Mechanical Odometer (`OdometerNumber`)**: 3-tick watch-style vertical slot reel reserved strictly for focal highlight figures (`100 pcs` MOQ on Hero, `~5,000` daily dispatch on Homepage Factory Wall, `6,000 m²` & `~5,000` on `/factory`). All other metrics stay calm and static.
-  - **Scroll & Interaction Craft**: `ScrollProgressBar`, `ParallaxMediaFrame` (gentle `±12–22px` in-frame photo depth + darkroom film-develop), `MotionReveal` (`rise` / `clip`), `DrawRule` (`1px` left-to-right line draw), true gliding indicator bars on `CollectionLookbook` & `SupplyModeStage`, rotating `+` accordion morphs, `0.96` press scale, and `8px` route enter via `template.tsx`.
+- **Motion & Interaction Craft (`src/components/motion-primitives.tsx` + `src/app/globals.css` + `src/app/template.tsx`)**:
+  - GPU-composited only (`transform / opacity / clip-path / filter`, zero `transition-all`, zero layout-thrashing `transition-[padding]`/`transition-[width]`, zero permanent `will-change-transform`, zero scroll-jacking, zero bounce, full `motion-safe:` + `prefers-reduced-motion` gate).
+  - Unified easing & duration tokens (`tailwind.config.ts` + `globals.css`): `ease-precision` (`cubic-bezier(0.22, 1, 0.36, 1)`), `ease-ui` (`cubic-bezier(0.2, 0, 0, 1)`), `duration-250`/`350` explicitly registered, interruptible enter/exit drawer transitions (`350ms` enter / `150ms` exit).
+  - **Focal Mechanical Odometer (`OdometerNumber`)**: 3-tick watch-style vertical slot reel with `tabular-nums` reserved strictly for focal highlight figures (`100 pcs` MOQ on Hero, `~5,000` avg. daily shipments on Homepage Factory Wall, `6,000 m²` & `~5,000` on `/factory`). All other metrics stay calm and static.
+  - **Accessibility & RTL Guarantees**: Global native `:focus-visible` (`2px` `#E8D6B0` on obsidian, `#0B0D10` on `.stone-surface`, preserved in `forced-colors: active`), full `rem` body/UI typography scale, mobile `scroll-padding-block-end` for `MobileActionBar`, WCAG 1.4.11 ≥3:1 input/control borders, APG Tabs keyboard navigation + roving `tabIndex`, portal/drawer `inert` focus trapping & focus restoration, persistent `role="status"` live announcements, Lucide icons unified to `1.5` / `1.75` stroke weights, and full RTL mirroring across gliding tab bars, drawers, rules, progress bar, and directional arrows.
 
 ### Rejected Approaches (DO NOT Repeat)
 - ❌ Warm brown-black / carbon palette (`#0E0D0C`, `#161513`, `#141311`, `#F4F1EA`) — explicitly rejected as muddy compared to crisp `#0B0D10` obsidian.
@@ -102,32 +103,32 @@ src/
 ├── app/
 │   ├── layout.tsx               # Instrument Serif (upright) + Archivo + IBM Plex Mono, Meta verification, SiteHeader, SiteFooter, MobileActionBar
 │   ├── template.tsx             # 8px GPU route-change entrance animation
-│   ├── globals.css              # Design tokens, editorial photo grading, reveal/swap/drawer/odometer CSS, reduced-motion guard
+│   ├── globals.css              # Minimal semantic tokens, global native :focus-visible, mobile scroll-padding, editorial photo grading, interruptible drawer/reveal CSS, RTL & reduced-motion guards
 │   ├── page.tsx                 # 6-band Home: Merged Hero -> Cason Rules -> Inset Stone Lookbook -> Stepped Factory Spread -> Supply Modes -> Direct Inquiry
-│   ├── collection/page.tsx      # 14 representative SKUs inside Inset Stone Plinth + filter + slide-over spec drawer
-│   ├── factory/page.tsx         # 21:9 cinema cutting floor, focal odometer metrics, 7:5 asymmetric warehouse/materials spread, 4-stage QC strip
+│   ├── collection/page.tsx      # 14 representative SKUs inside Inset Stone Plinth + filter + portal slide-over spec drawer
+│   ├── factory/page.tsx         # 21:9 cinema cutting floor, valid <dl> focal odometer metrics, 7:5 asymmetric warehouse/materials spread, 4-stage QC strip
 │   ├── cason/page.tsx           # Principal profile, parallax floor portraits, 4 concise commitments
 │   ├── oem/page.tsx             # Ready stock vs OEM, 2x2 custom branding matrix, buyer FAQ
 │   ├── contact/page.tsx         # Direct WhatsApp qualifier + email + Baigou address
 │   ├── not-found.tsx · robots.ts · sitemap.ts
 ├── components/
-│   ├── site-header.tsx          # Fixed transparent-to-obsidian fading header, frameless 4-icon TopSocialDock, ScrollProgressBar, green-icon WhatsApp CTA
+│   ├── site-header.tsx          # Fixed transparent-to-obsidian fading header (320px-safe), frameless 4-icon TopSocialDock, ScrollProgressBar, green-icon WhatsApp CTA, focus-trapped mobile drawer
 │   ├── site-footer.tsx          # Open 4-column frameless SocialMatrixGrid, compact BaigouFactoryMap, nav, inline CopyEmailButton
-│   ├── baigou-factory-map.tsx   # Bespoke obsidian-champagne architectural vector map (0ms load, zero iframes, contact + footer variants)
-│   ├── motion-primitives.tsx    # ScrollProgressBar, MotionReveal, DrawRule, OdometerNumber, ParallaxMediaFrame
+│   ├── baigou-factory-map.tsx   # Bespoke obsidian-champagne architectural vector map (0ms load, zero iframes, aria-hidden SVG inside labeled link, contact + footer variants)
+│   ├── motion-primitives.tsx    # ScrollProgressBar (RTL-safe), MotionReveal, DrawRule, OdometerNumber (tabular-nums), ParallaxMediaFrame
 │   ├── social-icons.tsx         # Official full-color SVGs (Facebook, Instagram w/ useId(), TikTok, YouTube, WhatsApp) + mono WhatsAppIcon
-│   ├── social-matrix.tsx        # TopSocialDock (FB/IG/TT/YT), HeroSocialRail, SocialMatrixGrid
-│   ├── hero-stage.tsx           # Full 100svh Banner Layout A (bottom-split), dual-mode photo/video, focal 100 pcs odometer
+│   ├── social-matrix.tsx        # TopSocialDock (FB/IG/TT/YT, WCAG 2.5.3 Label-in-Name) & SocialMatrixGrid
+│   ├── hero-stage.tsx           # Full 100svh Banner Layout A (bottom-split), dual-mode photo/video (reduced-motion gated + Pause/Play control), valid <dl> rail + focal 100 pcs odometer
 │   ├── atmospheric-backdrop.tsx # Banner-language 3-panel factory triptych & single material-roll obsidian backdrops
-│   ├── cason-rules-stage.tsx    # Parallax Cason portrait + 01–04 rotating-plus accordion with inline white fact highlights
-│   ├── collection-lookbook.tsx  # Warm stone #F4F2ED lookbook with gliding vertical bar, 4% giant watermark & grounded cutouts
-│   ├── collection-browser.tsx   # /collection 4:5 portrait grid, mix-blend-multiply white-bg dissolution & slide-over spec drawer
-│   ├── supply-mode-stage.tsx    # Gliding champagne underline tab switcher + elevated L2 spec table + staggered 01–04 process track
-│   ├── whatsapp-qualifier.tsx   # Seamless interactive WhatsApp brief builder + live summary line + frameless contact desk (with optional BaigouFactoryMap on /contact)
-│   ├── copy-email-button.tsx    # 1-click copy email with animated icon morph
-│   ├── faq-accordion.tsx        # Frameless numbered /oem FAQ accordion with rotating-plus morph
-│   └── mobile-action-bar.tsx    # Fixed mobile bottom WhatsApp + Copy Email bar
-├── content/en.ts                # All English editorial copy (passed Taste Skill copy-lint: 0 FAIL, 0 WARN across all 6 routes)
+│   ├── cason-rules-stage.tsx    # Parallax Cason portrait + 01–04 GPU-composited rotating-plus accordion with aria-controls & inline white fact highlights
+│   ├── collection-lookbook.tsx  # Warm stone #F4F2ED APG Tabs lookbook with gliding vertical bar, 4% giant watermark & grounded cutouts
+│   ├── collection-browser.tsx   # /collection 4:5 portrait grid (single-stop cards, role="group" filters + polite status region), mix-blend-multiply & portal focus-trapped spec drawer
+│   ├── supply-mode-stage.tsx    # APG Tabs switcher with RTL-safe GPU gliding champagne underline + elevated L2 spec table + staggered 01–04 process track
+│   ├── whatsapp-qualifier.tsx   # Seamless interactive WhatsApp brief builder (role="group", WCAG 1.4.11 borders, country-name autocomplete, polite status region) + frameless contact desk
+│   ├── copy-email-button.tsx    # 1-click copy email (inline & compact variants) with reduced-motion-safe icon morph + role="status" announcement
+│   ├── faq-accordion.tsx        # Frameless numbered /oem GPU-composited FAQ accordion with aria-controls & rotating-plus morph
+│   └── mobile-action-bar.tsx    # Fixed mobile <aside> bottom WhatsApp + Copy Email bar (inert when hidden)
+├── content/en.ts                # All English editorial copy (unified "water-repellent" terminology & sentence-case CTAs)
 └── data/
     ├── site.ts                  # Brand constants, WhatsApp URL builders, all 4 active social channels, nav items
     ├── catalog.ts               # 4 core categories + 14 curated SKU specs (with isCutout & blendMultiply flags)

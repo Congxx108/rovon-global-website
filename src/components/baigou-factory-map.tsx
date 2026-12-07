@@ -24,16 +24,15 @@ export function BaigouFactoryMap({
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`Open ${siteConfig.address} in Google Maps`}
-      className={`press-scale group relative block overflow-hidden border border-white/10 bg-obsidian-surface transition-[border-color,transform] duration-250 ease-precision hover:border-champagne/60 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-champagne ${
+      className={`press-scale group relative block overflow-hidden border border-white/15 bg-obsidian-surface transition-[border-color,transform] duration-250 ease-precision hover:border-champagne/60 ${
         isFooter ? "h-[92px] w-full sm:w-[216px] shrink-0" : "aspect-[16/10] w-full"
       } ${className}`}
     >
       {/* Bespoke Dark Cartographic SVG — Wuyi East Road, Baigou Town, Gaobeidian */}
       <svg
         viewBox={isFooter ? "0 0 260 112" : "0 0 420 260"}
-        role="img"
-        aria-label="Architectural street map showing ROVON bag factory on Wuyi East Road, Baigou Town, Hebei, China"
-        className="h-full w-full transition-transform duration-600 ease-precision group-hover:scale-[1.035]"
+        aria-hidden="true"
+        className="h-full w-full motion-safe:transition-transform duration-500 ease-precision motion-safe:group-hover:scale-[1.035]"
         preserveAspectRatio="xMidYMid slice"
       >
         <defs>
@@ -212,7 +211,7 @@ export function BaigouFactoryMap({
             <text
               x="24"
               y="240"
-              fill="rgba(167,176,188,0.55)"
+              fill="rgba(167,176,188,0.72)"
               fontSize="8.5"
               fontFamily="var(--font-mono), monospace"
               letterSpacing="0.08em"
@@ -223,7 +222,7 @@ export function BaigouFactoryMap({
               x="396"
               y="32"
               textAnchor="end"
-              fill="rgba(167,176,188,0.5)"
+              fill="rgba(167,176,188,0.72)"
               fontSize="8"
               fontFamily="var(--font-mono), monospace"
               letterSpacing="0.08em"
@@ -241,18 +240,14 @@ export function BaigouFactoryMap({
           isFooter ? "px-2.5 py-1.5" : "px-3.5 py-2.5"
         }`}
       >
-        <span
-          className={`font-mono text-ink-light/85 group-hover:text-champagne transition-colors duration-200 ${
-            isFooter ? "text-[11px]" : "text-[12px]"
-          }`}
-        >
+        <span className="font-mono text-xs text-ink-light/85 group-hover:text-champagne transition-colors duration-200">
           {isFooter ? "Baigou · Map" : "Open in Google Maps"}
         </span>
         <ArrowUpRight
-          className={`shrink-0 text-champagne transition-transform duration-200 ease-precision group-hover:translate-x-[2px] group-hover:-translate-y-[2px] ${
+          className={`shrink-0 text-champagne motion-safe:transition-transform duration-200 ease-precision motion-safe:group-hover:translate-x-[2px] motion-safe:group-hover:-translate-y-[2px] ${
             isFooter ? "h-3.5 w-3.5" : "h-4 w-4"
           }`}
-          strokeWidth={1.6}
+          strokeWidth={1.75}
         />
       </div>
     </a>
