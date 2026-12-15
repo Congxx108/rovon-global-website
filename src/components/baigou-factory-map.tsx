@@ -95,7 +95,7 @@ export function BaigouFactoryMap({
             {/* Soft champagne focal glow around ROVON Factory */}
             <circle cx="168" cy="51" r="34" fill={`url(#rovon-pin-glow-${variant})`} />
 
-            {/* Precision Architectural Pin (No. 376) */}
+            {/* Precision Architectural Pin (No. 378) */}
             <circle cx="168" cy="51" r="9" fill="none" stroke="rgba(232,214,176,0.38)" strokeWidth="1" />
             <circle cx="168" cy="51" r="3.4" fill="#E8D6B0" />
 
@@ -120,7 +120,7 @@ export function BaigouFactoryMap({
               fontFamily="var(--font-mono), monospace"
               letterSpacing="0.1em"
             >
-              ROVON · NO. 376
+              ROVON · NO. 378
             </text>
           </>
         ) : (
@@ -206,7 +206,7 @@ export function BaigouFactoryMap({
               fontFamily="var(--font-mono), monospace"
               letterSpacing="0.12em"
             >
-              ROVON FACTORY · NO. 376
+              ROVON FACTORY · NO. 378
             </text>
             <text
               x="24"

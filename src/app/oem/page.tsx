@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { enContent } from "@/content/en";
 import { mediaManifest } from "@/data/media-manifest";
 import { buildQuickWhatsAppUrl } from "@/data/site";
+import { buildFaqPageJsonLd } from "@/lib/json-ld";
 import { AtmosphericBackdrop } from "@/components/atmospheric-backdrop";
 import { FaqAccordion } from "@/components/faq-accordion";
 import { DrawRule, MotionReveal } from "@/components/motion-primitives";
@@ -42,6 +43,10 @@ export default function OemPage() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildFaqPageJsonLd()) }}
+      />
       <section className="relative isolate pt-[124px] sm:pt-[148px] pb-16 sm:pb-24">
         <AtmosphericBackdrop mode="triptych" intensity="rich" />
         <div className="mx-auto w-full max-w-editorial px-5 sm:px-8 lg:px-12">

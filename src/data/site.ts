@@ -70,11 +70,11 @@ export const siteConfig = {
   email: "cason@rovonglobal.com",
   whatsappNumber,
   whatsappDisplay: "+86 153 0260 5504",
-  address: "No. 376, Wuyi East Road, Baigou Town, Gaobeidian City, Hebei, China",
-  addressShort: "No. 376, Wuyi East Rd · Baigou, Hebei, China",
+  address: "No. 378, Wuyi East Road, Baigou Town, Gaobeidian City, Hebei, China",
+  addressShort: "No. 378, Wuyi East Rd · Baigou, Hebei, China",
   googleMapsUrl:
     "https://www.google.com/maps/search/?api=1&query=" +
-    encodeURIComponent("No. 376, Wuyi East Road, Baigou Town, Gaobeidian City, Hebei, China"),
+    encodeURIComponent("No. 378, Wuyi East Road, Baigou Town, Gaobeidian City, Hebei, China"),
   navItems: [
     { label: "Collection", href: "/collection" },
     { label: "Factory", href: "/factory" },
