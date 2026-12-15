@@ -6,17 +6,22 @@
 
 ## 1. Current Project Status (Deployed to Production)
 
-- **Workspace Path**: `D:\文档\ROVON 独立站项目`
-- **Git Branch**: `main` — synced and pushed to `origin/main` (v12 Jakub's Skills accessibility, layout, motion, typography, color & copy audit release live on Vercel → `https://rovonglobal.com`).
-- **Legacy Backup**: Pre-redesign v1 codebase is safely preserved in local branch `backup/legacy-v1` (commit `c8016c6`).
+- **Workspace Path**: `C:\Users\Win11\.gemini\antigravity\scratch\rovon-global-website` (GitHub remote `Congxx108/rovon-global-website` is the single source of truth; legacy copy in `D:\文档\ROVON 独立站项目` is older).
+- **Git Branch**: `main` — synced and pushed to `origin/main` (v12 + Phase 0 WhatsApp dynamic router, `public/llms.txt`, JSON-LD entity graph, and confirmed `No. 378` address live on Vercel → `https://rovonglobal.com`).
+- **Legacy Backup**: Pre-redesign v1 codebase is safely preserved in Git branch `backup/legacy-v1`.
 - **Remote / Hosting**: `origin` → `https://github.com/Congxx108/rovon-global-website.git` (auto-deploys to Vercel on push to `main`).
 - **Meta Domain Verification (NEVER Remove)**: `src/app/layout.tsx` preserves `metadata.verification.other["facebook-domain-verification"] = "vs3yc7725w4m16e0todawa7sm3zm98"` merged from remote `origin/main`.
-- **Latest Verified State (v12)**:
-  - `npm.cmd run build`: **Pass** (all 11 static pages/routes prerendered cleanly).
+- **Search & AI Sovereignty Status (Phase 0)**:
+  - **Google Search Console**: Domain property `rovonglobal.com` verified via Vercel DNS `TXT` record (`google-site-verification=...`), `https://rovonglobal.com/sitemap.xml` submitted (`Success`).
+  - **Bing Webmaster Tools**: Imported from GSC (covers Bing & ChatGPT Search index), `https://rovonglobal.com/sitemap.xml` submitted.
+  - **Google Business Profile**: Blocked by Google's Mainland China region restriction (`"unable to accept businesses from this region"`). Intentionally skipped unless an eligible non-Mainland entity exists; entity authority is anchored via `Organization / LocalBusiness` JSON-LD (`sameAs` + `PostalAddress`) and `/llms.txt`.
+- **Latest Verified State (v12 + Phase 0)**:
+  - `npm.cmd run build`: **Pass** (all static pages + dynamic `/wa` and `/wa/[lang]` route handlers compiled cleanly).
   - `npm.cmd run typecheck` (`tsc --noEmit`): **0 errors**.
   - `npm.cmd run lint` (`eslint .`): **0 warnings / 0 errors**.
+  - **Phase 0 Production Verification**: `/wa/{en,es,ar,ru}` verified `307 Temporary Redirect` with `Cache-Control: no-store` & `X-Robots-Tag: noindex, nofollow` rotating across all 4 numbers; `?pool=primary` and `?src=web` locked to `+86 153 0260 5504`; `/llms.txt` HTTP `200`; JSON-LD verified on `/` (`Organization/LocalBusiness + WebSite`) and `/oem` (`FAQPage`).
   - **Jakub's Skills Full Audit & Browser QA (`1440×900` + `320×640`)**: Global native `:focus-visible` outlines (forced-colors safe), full `prefers-reduced-motion` gating across transitions & hero video (with Pause/Play control), portal/drawer focus trap + `inert` + focus restoration, APG Tabs keyboard support (`CollectionLookbook` & `SupplyModeStage`), `role="status"` live announcements, WCAG 1.4.11 ≥3:1 control/input borders, `320px` zero-overflow header & catalog reflow, `rem` typography, RTL-safe gliding indicators/drawers/icons, unified `"water-repellent"` commercial terminology, and dead-token/dead-code cleanup.
-  - Legacy cleanup: Zero residue of `VANTO KARO`, `No. 378`, `150+`, `5,000 m²`, AI-generated images, or old root audit folders.
+  - Legacy cleanup: Zero residue of `VANTO KARO`, `No. 376`, `150+`, `5,000 m²`, AI-generated images, or old root audit folders.
 
 ---
 
@@ -24,10 +29,14 @@
 
 1. **Brand Positioning**: **Cason's personal IP first, ROVON factory backing second** (`CASON / ROVON`).
    - **`VANTO KARO` is permanently abandoned** — never mention it anywhere in code, copy, metadata, or docs.
-2. **Official Contact & Address** (`src/data/site.ts`):
-   - **WhatsApp**: `+86 153 0260 5504` (primary B2B conversion channel, pre-filled brief via `WhatsAppQualifier`).
+2. **Official Contact, WhatsApp Pools & Address** (`src/data/site.ts` & `src/lib/whatsapp-routing.ts`):
+   - **Primary WhatsApp**: `+86 153 0260 5504` (Cason main line; used for website display/direct CTA and `?pool=primary` / `?src=web`).
+   - **Permanent Dynamic WhatsApp Redirects (`/wa/en`, `/wa/es`, `/wa/ar`, `/wa/ru`)**: Decoupled from physical numbers; returns `307` + `Cache-Control: no-store` with native-language prefilled inquiry text.
+     - Default rotation pool (`WA_POOL_ROTATION` in Vercel): `8615302605504` (Cason 153), `8617378108570` (Camila), `8619334439592` (Cason), `8613376496014` (Cason).
+     - Primary/organic isolation pool (`WA_POOL_PRIMARY` in Vercel): `8615302605504` (activated via `?pool=primary`, `?pool=organic`, or `?src=web|site|vip|returning`).
+     - Supports optional per-language overrides (`WA_POOL_EN`, `WA_POOL_ES`, `WA_POOL_AR`, `WA_POOL_RU`) and emergency blocklist (`WA_POOL_DISABLED`).
    - **Email**: `cason@rovonglobal.com` (1-click copy + `mailto:`, zero backend forms, no PDF catalog downloads).
-   - **Factory Address**: `No. 376, Wuyi East Road, Baigou Town, Gaobeidian City, Hebei, China` (**never** `No. 378`).
+   - **Factory Address (Re-confirmed by Cason on 2026-12-15)**: `No. 378, Wuyi East Road, Baigou Town, Gaobeidian City, Hebei, China` (**No. 378**, never `No. 376`).
    - **Social Channels (All 4 Active)**:
      - Facebook: `https://www.facebook.com/profile.php?id=61574281337883` (`Cason.ROVON Global Bags`)
      - Instagram: `https://www.instagram.com/cason.bagfactory` (`@cason.bagfactory`)
@@ -101,15 +110,17 @@ Cason's core aesthetic mandate: **「简洁、克制、灵动、高级 · 突出
 ```text
 src/
 ├── app/
-│   ├── layout.tsx               # Instrument Serif (upright) + Archivo + IBM Plex Mono, Meta verification, SiteHeader, SiteFooter, MobileActionBar
+│   ├── layout.tsx               # Instrument Serif (upright) + Archivo + IBM Plex Mono, Meta verification, Organization/WebSite JSON-LD, SiteHeader, SiteFooter, MobileActionBar
 │   ├── template.tsx             # 8px GPU route-change entrance animation
 │   ├── globals.css              # Minimal semantic tokens, global native :focus-visible, mobile scroll-padding, editorial photo grading, interruptible drawer/reveal CSS, RTL & reduced-motion guards
 │   ├── page.tsx                 # 6-band Home: Merged Hero -> Cason Rules -> Inset Stone Lookbook -> Stepped Factory Spread -> Supply Modes -> Direct Inquiry
 │   ├── collection/page.tsx      # 14 representative SKUs inside Inset Stone Plinth + filter + portal slide-over spec drawer
 │   ├── factory/page.tsx         # 21:9 cinema cutting floor, valid <dl> focal odometer metrics, 7:5 asymmetric warehouse/materials spread, 4-stage QC strip
 │   ├── cason/page.tsx           # Principal profile, parallax floor portraits, 4 concise commitments
-│   ├── oem/page.tsx             # Ready stock vs OEM, 2x2 custom branding matrix, buyer FAQ
+│   ├── oem/page.tsx             # Ready stock vs OEM, 2x2 custom branding matrix, buyer FAQ + FAQPage JSON-LD
 │   ├── contact/page.tsx         # Direct WhatsApp qualifier + email + Baigou address
+│   ├── wa/route.ts              # 307 redirect /wa -> /wa/en (no-store)
+│   ├── wa/[lang]/route.ts       # Dynamic 307 WhatsApp router for /wa/{en,es,ar,ru} with pool isolation & JSON telemetry log
 │   ├── not-found.tsx · robots.ts · sitemap.ts
 ├── components/
 │   ├── site-header.tsx          # Fixed transparent-to-obsidian fading header (320px-safe), frameless 4-icon TopSocialDock, ScrollProgressBar, green-icon WhatsApp CTA, focus-trapped mobile drawer
@@ -129,11 +140,16 @@ src/
 │   ├── faq-accordion.tsx        # Frameless numbered /oem GPU-composited FAQ accordion with aria-controls & rotating-plus morph
 │   └── mobile-action-bar.tsx    # Fixed mobile <aside> bottom WhatsApp + Copy Email bar (inert when hidden)
 ├── content/en.ts                # All English editorial copy (unified "water-repellent" terminology & sentence-case CTAs)
+├── lib/
+│   ├── whatsapp-routing.ts      # Risk-isolated & load-balanced WhatsApp pools (WA_POOL_PRIMARY / WA_POOL_ROTATION / WA_POOL_DISABLED) + EN/ES/AR/RU prefilled prompts
+│   └── json-ld.ts               # Organization/LocalBusiness + WebSite @graph & FAQPage JSON-LD builders
 └── data/
-    ├── site.ts                  # Brand constants, WhatsApp URL builders, all 4 active social channels, nav items
+    ├── site.ts                  # Brand constants, WhatsApp URL builders, all 4 active social channels, nav items, confirmed No. 378 address
     ├── catalog.ts               # 4 core categories + 14 curated SKU specs (with isCutout & blendMultiply flags)
     └── media-manifest.ts        # Central paths for all photos + hero.videoEnabled toggle
-public/media/                    # Real optimized photos + public/media/README.md (1:1 replacement map)
+public/
+├── llms.txt                     # Concise AI-crawler factory & catalog brief (ChatGPT / Perplexity / Claude)
+└── media/                       # Real optimized photos + public/media/README.md (1:1 replacement map)
 ```
 
 ---
