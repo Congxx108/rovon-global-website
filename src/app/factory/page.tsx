@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { mediaManifest } from "@/data/media-manifest";
 import { buildQuickWhatsAppUrl } from "@/data/site";
 import { AtmosphericBackdrop } from "@/components/atmospheric-backdrop";
@@ -10,11 +10,11 @@ import {
 } from "@/components/motion-primitives";
 import { WhatsAppIcon } from "@/components/social-icons";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata("/factory", {
   title: "ROVON Factory & QC Verification",
   description:
     "Verify ROVON's real Baigou bag factory: 50 sewing lines, 6,000 m² warehouse, 400+ workers, raw material storage, 4-stage QC checkpoints, and China Cargo delivery.",
-};
+});
 
 const FACTORY_FIGURES = [
   { value: "50", label: "In-house sewing lines", note: "Grouped by bag construction", focal: false },

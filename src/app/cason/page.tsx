@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { mediaManifest } from "@/data/media-manifest";
@@ -7,11 +7,11 @@ import { AtmosphericBackdrop } from "@/components/atmospheric-backdrop";
 import { MotionReveal, ParallaxMediaFrame } from "@/components/motion-primitives";
 import { WhatsAppIcon } from "@/components/social-icons";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata("/cason", {
   title: "About Cason",
   description:
     "Meet Cason, principal of ROVON in Baigou, China. Direct workshop communication, zero trading-company middlemen, and 4 clear ground rules for wholesale bag buyers.",
-};
+});
 
 const PRINCIPAL_COMMITMENTS = [
   {

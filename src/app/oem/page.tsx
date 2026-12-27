@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { enContent } from "@/content/en";
 import { mediaManifest } from "@/data/media-manifest";
 import { buildQuickWhatsAppUrl } from "@/data/site";
@@ -9,11 +9,11 @@ import { DrawRule, MotionReveal } from "@/components/motion-primitives";
 import { SupplyModeStage } from "@/components/supply-mode-stage";
 import { WhatsAppIcon } from "@/components/social-icons";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata("/oem", {
   title: "OEM / ODM, MOQ 100 & FAQ",
   description:
     "Clear B2B bag supply terms from ROVON: MOQ 100 pcs (single or mixed ready stock), OEM/ODM custom logo methods, fabric transparency, China Cargo handoff, and buyer FAQ.",
-};
+});
 
 const LOGO_METHODS = [
   {

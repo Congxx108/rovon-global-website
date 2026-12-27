@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { mediaManifest } from "@/data/media-manifest";
 import { AtmosphericBackdrop } from "@/components/atmospheric-backdrop";
 import { WhatsAppQualifier } from "@/components/whatsapp-qualifier";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata("/contact", {
   title: "Contact Cason",
   description:
     "Connect directly with Cason at ROVON in Baigou, China via WhatsApp (+86 153 0260 5504) or email (cason@rovonglobal.com).",
-};
+});
 
 export default function ContactPage() {
   return (

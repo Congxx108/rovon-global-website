@@ -1,16 +1,16 @@
 import { Suspense } from "react";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { buildQuickWhatsAppUrl } from "@/data/site";
 import { AtmosphericBackdrop } from "@/components/atmospheric-backdrop";
 import { CollectionBrowser } from "@/components/collection-browser";
 import { MotionReveal } from "@/components/motion-primitives";
 import { WhatsAppIcon } from "@/components/social-icons";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata("/collection", {
   title: "Curated Bag Collection",
   description:
     "Explore ROVON's 4 core men's and functional bag lines: Travel & Duffel Bags, Backpacks, Shoulder & Crossbody, and Chest & Waist Bags. MOQ 100 pcs, ready stock and OEM/ODM.",
-};
+});
 
 export default function CollectionPage() {
   return (

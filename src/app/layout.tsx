@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Archivo, IBM_Plex_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/data/site";
+import { homeTitle } from "@/lib/page-metadata";
 import { buildSiteGraphJsonLd } from "@/lib/json-ld";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -39,32 +40,10 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
   title: {
-    default: "CASON / ROVON — Direct Bag Factory in Baigou, China",
+    default: homeTitle,
     template: "%s | CASON / ROVON",
   },
   description: siteConfig.description,
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: siteConfig.siteUrl,
-    siteName: "CASON / ROVON",
-    title: "CASON / ROVON — Direct Bag Factory in Baigou, China",
-    description: siteConfig.description,
-    images: [
-      {
-        url: "/media/hero/hero-poster.jpg",
-        width: 1920,
-        height: 1080,
-        alt: "Cason on the ROVON bag manufacturing floor in Baigou, China",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "CASON / ROVON — Direct Bag Factory in Baigou, China",
-    description: siteConfig.description,
-    images: ["/media/hero/hero-poster.jpg"],
-  },
   verification: {
     other: {
       "facebook-domain-verification": "vs3yc7725w4m16e0todawa7sm3zm98",

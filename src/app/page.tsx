@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { enContent } from "@/content/en";
@@ -15,6 +16,8 @@ import {
 } from "@/components/motion-primitives";
 import { SupplyModeStage } from "@/components/supply-mode-stage";
 import { WhatsAppQualifier } from "@/components/whatsapp-qualifier";
+
+export const metadata = pageMetadata("/");
 
 export default function HomePage() {
   const { collections, factoryProof, conversion } = enContent;
