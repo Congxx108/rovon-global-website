@@ -1,6 +1,6 @@
 import { pageMetadata } from "@/lib/page-metadata";
 import { mediaManifest } from "@/data/media-manifest";
-import { buildQuickWhatsAppUrl } from "@/data/site";
+import { buildQuickWhatsAppUrl, siteConfig } from "@/data/site";
 import { AtmosphericBackdrop } from "@/components/atmospheric-backdrop";
 import {
   DrawRule,
@@ -56,7 +56,7 @@ export default function FactoryPage() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-2xl">
               <p className="font-mono text-[0.8125rem] text-champagne-dim">
-                No. 376, Wuyi East Road · Baigou, Hebei
+                {siteConfig.addressShort}
               </p>
               <h1 className="mt-3 font-serif text-[clamp(2.75rem,5.2vw,4.65rem)] font-normal leading-[1.03] tracking-display text-ink-light text-balance">
                 Baigou production floor <span className="text-champagne">and stockroom</span>
